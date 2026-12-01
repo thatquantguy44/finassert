@@ -17,6 +17,9 @@ Keep requirements canonical in `spec.md`; use the companion files for execution,
 contract references, and evidence. Update local tasks and handoffs as work
 progresses, and record cross-spec decisions in the master handoff.
 
+For agent-assisted design, independent review, and drift checks, see the
+[Elephant-Goldfish Model guide](docs/agent-workflow.md).
+
 ## Development
 
 Install [uv](https://docs.astral.sh/uv/), then run:

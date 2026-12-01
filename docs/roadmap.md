@@ -88,6 +88,10 @@ Additional project work:
    parity and retain timing/memory evidence. Use numerical-scan profiles before
    choosing further kernels; public batch/concurrent APIs remain proposed.
 
+6. Adopt the full Elephant-Goldfish Model for repository contributors under
+   [specification 0021](https://github.com/thatquantguy44/finassert/blob/main/specs/0021/spec.md). The pinned Codex CLI installation and
+   [contributor guide](agent-workflow.md) are available. Live workflow acceptance remains pending.
+
 Polars, distributed execution, hosted services, generated rules, interactive
 dashboards, and live currency conversion remain explicitly deferred.
 
