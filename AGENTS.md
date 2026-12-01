@@ -15,6 +15,10 @@ For implementation work, consult the relevant spec folder's agent instructions,
 requirements, contracts, tasks, and newest handoff even when editing code outside
 that folder. Keep proposed and deferred capabilities explicitly labeled.
 
+For design exploration, independent reviews, and spec drift checks, use the
+[Elephant-Goldfish Model guide](docs/agent-workflow.md). Start each Goldfish
+review in a fresh context with the artifact, rubric, and agreed sources.
+
 Keep requirements canonical in `spec.md`. Record task completion with verification
 evidence and add a local handoff entry when work finishes. Reflect cross-spec
 decisions and overall next steps in the master handoff and project roadmap.

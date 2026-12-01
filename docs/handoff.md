@@ -23,12 +23,12 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Built the P-05 worked monthly performance workbook, source mapping, formula trace, and Python/CLI correction replay on `spec/0020-p05-workbook-p06-excel-parity`.
+- **Last worked on:** Installed pinned EGM in Codex CLI and added the Finassert contributor workflow guide for Spec 0021.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
 - **Next pickup:** Complete clean native table/hidden/filtered and remaining failure/race/keyboard cases, then record external review separately.
-- **Verification:** P-05 workbook regression and related performance/report tests: 78 passed. Ruff, formatting, mypy (67 source files), strict MkDocs, formula-error scan, visual workbook review, and whitespace checks pass. A full-suite start reaches an MCP subprocess setup failure because its spawned interpreter cannot import `finassert.assistant`; no native Excel acceptance or CI run is claimed.
-- **Stopping point:** P-05 workbook/Python/CLI delivery is complete. P-06 native Excel navigation, correction/rerun, exports, and CLI parity evidence remain open.
-- **Branch:** `spec/0020-p05-workbook-p06-excel-parity`, from `origin/main` at `f34b310`.
+- **Verification:** Upstream packaging/link tests, strict MkDocs, and distribution isolation passed. Installed-wheel smoke verification fails identically on clean main.
+- **Stopping point:** Codex CLI lists all eight EGM skills. The synthetic pilot and other host acceptance are pending.
+- **Branch:** `spec/0021-elephant-goldfish-model`, based on main `4a2dbcc`.
 - **Main baseline commits:** `f34b310` merged the P-03/P-04 composite audit and policy traceability in PR #32. `8f14c66` merged QuantSmith configuration PR #30.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
   Native scale/exports/CLI/integrity and the small 1900 correction loop are verified.
@@ -97,8 +97,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "f34b310d01ccb74ac98909c2e41bc1609e6a5ded",
+  "prior_head": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
   "recent_commits": [
+    {
+      "commit": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
+      "subject": "Merge pull request #33 from thatquantguy44/spec/0020-p05-workbook-p06-excel-parity"
+    },
     {
       "commit": "f34b310d01ccb74ac98909c2e41bc1609e6a5ded",
       "subject": "Merge pull request #32 from thatquantguy44/spec/0020-quant-model-assurance"
@@ -114,28 +118,26 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "67c3c1c6ea17bf0c88f4ab62bc927a292db058b6",
       "subject": "Merge pull request #28 from thatquantguy44/feature/quantsmith-readonly-docs"
-    },
-    {
-      "commit": "7af01ffcee0a5bccfe5c27d2740da0aea9ac593d",
-      "subject": "Merge pull request #26 from thatquantguy44/feature/excel-diagnostic-navigation"
     }
   ],
   "changed_paths": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "docs/agent-workflow.md",
     "docs/handoff.md",
     "docs/roadmap.md",
-    "examples/monthly-performance/README.md",
-    "examples/monthly-performance/monthly-performance-audit.xlsx",
-    "examples/monthly-performance/policy.yml",
-    "examples/monthly-performance/run_audit.py",
-    "scripts/build_monthly_performance_workbook.mjs",
-    "specs/0020/handoff.md",
-    "specs/0020/roadmap.md",
-    "specs/0020/spec.md",
-    "specs/0020/tasks.md",
-    "tests/integration/test_monthly_performance_example.py"
+    "mkdocs.yml",
+    "specs/0021/AGENTS.md",
+    "specs/0021/contracts.md",
+    "specs/0021/handoff.md",
+    "specs/0021/plan.md",
+    "specs/0021/roadmap.md",
+    "specs/0021/spec.md",
+    "specs/0021/tasks.md",
+    "specs/README.md"
   ],
-  "project_sha256": "7dca4cb8a58b51b6a3b08f4c098cf3dc00ca0a2e4be6c6e5575e5019391df478",
-  "reviewed_sections_sha256": "a2d71be22f35435e038ea4d457ae5f20d889800964d19edae6a97e4b028a297b"
+  "project_sha256": "46e11bdb66f2cb35a22ebd1a97acecea55cd7774eca763609913b0acb989eff5",
+  "reviewed_sections_sha256": "a646e57a7db6019d58ee8f32221832674f4c519f6affe0dc93ec7fe59e32b930"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -154,6 +156,26 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-01 — Install EGM and implement contributor discovery
+
+- **Worked on:** Installed pinned EGM in Codex CLI and added the Finassert contributor workflow guide for Spec 0021.
+- **Stopping point:** Codex CLI lists all eight EGM skills. The synthetic pilot and other host acceptance are pending.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Complete clean native table/hidden/filtered and remaining failure/race/keyboard cases, then record external review separately.
+- **Verification:** Upstream packaging/link tests, strict MkDocs, and distribution isolation passed. Installed-wheel smoke verification fails identically on clean main.
+- **Branch / PR:** `spec/0021-elephant-goldfish-model`, based on main `4a2dbcc`.
+- **Decisions / blockers:** The [agent workflow guide](agent-workflow.md) documents the pinned install and the portable review path. E-06 remains the first pickup.
+
+### 2026-11-30 — Draft Spec 0021 for repository agent reviews
+
+- **Worked on:** Drafted Spec 0021 for the full Elephant-Goldfish Model contributor workflow.
+- **Stopping point:** Spec 0021, its plan, and tasks are ready for maintainer review. EGM implementation and host verification are pending.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Complete clean native table/hidden/filtered and remaining failure/race/keyboard cases, then record external review separately.
+- **Verification:** Strict MkDocs build passed. EGM installation and live reviews are pending.
+- **Branch / PR:** `spec/0021-elephant-goldfish-model`, based on main `4a2dbcc`.
+- **Decisions / blockers:** [Spec 0021](https://github.com/thatquantguy44/finassert/blob/main/specs/0021/spec.md) proposes all eight upstream EGM skills as contributor tooling. Existing E-06 priority and pickup are reaffirmed.
 
 ### 2026-11-21 — Build the P-05 worked performance workbook
 
