@@ -23,11 +23,11 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Added the tracked analyst demo kit, retained native export-preflight/formula progress, and prepared a source-preserving P-06 workbook with saved policy.
+- **Last worked on:** Drafted proposed spec 0022 for exploring QuantSmith frontend integration of Finassert demos and reusable workflows.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
 - **Next pickup:** Recover native Excel control after restart, finish the remaining E-06 navigation/calculation/race/structure/output/reopen cases, then P-06 native correction and export parity; record external review separately.
-- **Verification:** All 3,795 runtime tests pass with loopback access after sandbox server-binding failures; 24 focused acceptance/example controls, Ruff/format and mypy (67 files) pass. Native changed-source JSON export preflight and formula-error/navigation/correction/rerun pass. The 62 demo payload checksums, prior media/deck validation, strict docs/links and whitespace pass. No new browser, smoke, full host, live-footage or CI claim.
-- **Stopping point:** Completed deliverables are retained under demo/kit and spec artifacts. Native control still times out after foregrounding and automation reset; restart recovery, full E-06/P-06 and native recordings remain pending.
+- **Verification:** Spec 0022 is documentation-only; strict docs build, 54 local links/anchors and whitespace pass. Prior baseline: 3,795 runtime tests and 24 focused controls passed; native export-preflight and formula correction loop passed. No new native, browser, runtime or CI claim.
+- **Stopping point:** Spec 0022 is proposed; QuantSmith inspection and architecture decision remain pending. Native control still times out after foregrounding and automation reset; restart recovery, full E-06/P-06 and native recordings remain pending.
 - **Branch:** `work/excel-treasury-spec0020-next-slices`, from `origin/main` at `3dfd417` (PR #34 merged).
 - **Main baseline commits:** `3dfd417` merged EGM contributor guidance in PR #34; `4a2dbcc` merged the P-05 workbook in PR #33. `f34b310` merged the P-03/P-04 audit in PR #32.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
@@ -123,8 +123,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
+  "prior_head": "dc850198ef21baebefcdcc42239f64369e55f4ca",
   "recent_commits": [
+    {
+      "commit": "dc850198ef21baebefcdcc42239f64369e55f4ca",
+      "subject": "test(excel): retain native follow-up and add demo kit"
+    },
     {
       "commit": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
       "subject": "test(excel): record native guards and recover regression checks"
@@ -140,99 +144,23 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
       "subject": "Merge pull request #34 from thatquantguy44/spec/0021-elephant-goldfish-model"
-    },
-    {
-      "commit": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
-      "subject": "Merge pull request #33 from thatquantguy44/spec/0020-p05-workbook-p06-excel-parity"
     }
   ],
   "changed_paths": [
-    "demo/README.md",
-    "demo/handoff.md",
-    "demo/kit/README.txt",
-    "demo/kit/SHA256SUMS.txt",
-    "demo/kit/START-HERE.html",
-    "demo/kit/decks/01-user-demo.pptx",
-    "demo/kit/decks/02-how-it-works.pptx",
-    "demo/kit/evidence/ac07-native-passed-report.json",
-    "demo/kit/evidence/actual-replay.txt",
-    "demo/kit/evidence/e06-filtered-1904-report.html",
-    "demo/kit/evidence/e06-filtered-1904-report.json",
-    "demo/kit/evidence/filtered-cli.json",
-    "demo/kit/evidence/media-verification.json",
-    "demo/kit/evidence/monthly-after.json",
-    "demo/kit/evidence/monthly-before.json",
-    "demo/kit/evidence/verification.json",
-    "demo/kit/practice/e06-filtered-1904-input.xlsx",
-    "demo/kit/practice/e06-filtered-1904-policy.yml",
-    "demo/kit/practice/monthly-performance-audit.xlsx",
-    "demo/kit/practice/monthly-performance-corrected.csv",
-    "demo/kit/practice/monthly-performance-policy.yml",
-    "demo/kit/previews/01-user-demo/01-cover.png",
-    "demo/kit/previews/01-user-demo/02-problem.png",
-    "demo/kit/previews/01-user-demo/03-bind.png",
-    "demo/kit/previews/01-user-demo/04-finding.png",
-    "demo/kit/previews/01-user-demo/05-correct.png",
-    "demo/kit/previews/01-user-demo/06-filtered.png",
-    "demo/kit/previews/01-user-demo/07-evidence.png",
-    "demo/kit/previews/01-user-demo/08-performance.png",
-    "demo/kit/previews/01-user-demo/09-boundaries.png",
-    "demo/kit/previews/01-user-demo/10-pilot.png",
-    "demo/kit/previews/02-how-it-works/01-cover.png",
-    "demo/kit/previews/02-how-it-works/02-architecture.png",
-    "demo/kit/previews/02-how-it-works/03-policy.png",
-    "demo/kit/previews/02-how-it-works/04-outcomes.png",
-    "demo/kit/previews/02-how-it-works/05-identity.png",
-    "demo/kit/previews/02-how-it-works/06-freshness.png",
-    "demo/kit/previews/02-how-it-works/07-calculation.png",
-    "demo/kit/previews/02-how-it-works/08-coverage.png",
-    "demo/kit/previews/02-how-it-works/09-tieout.png",
-    "demo/kit/previews/02-how-it-works/10-replay.png",
-    "demo/kit/previews/02-how-it-works/11-parity.png",
-    "demo/kit/previews/02-how-it-works/12-support.png",
-    "demo/kit/scripts/01-holdings-correction-chapters.json",
-    "demo/kit/scripts/01-holdings-correction.txt",
-    "demo/kit/scripts/02-filtered-rows-and-freshness-chapters.json",
-    "demo/kit/scripts/02-filtered-rows-and-freshness.txt",
-    "demo/kit/scripts/03-monthly-performance-audit-chapters.json",
-    "demo/kit/scripts/03-monthly-performance-audit.txt",
-    "demo/kit/scripts/04-policies-and-reproducible-evidence-chapters.json",
-    "demo/kit/scripts/04-policies-and-reproducible-evidence.txt",
-    "demo/kit/scripts/RECORDING-RUNBOOK.txt",
-    "demo/kit/scripts/index.json",
-    "demo/kit/videos/01-holdings-correction.mp4",
-    "demo/kit/videos/01-holdings-correction.srt",
-    "demo/kit/videos/01-holdings-correction.vtt",
-    "demo/kit/videos/02-filtered-rows-and-freshness.mp4",
-    "demo/kit/videos/02-filtered-rows-and-freshness.srt",
-    "demo/kit/videos/02-filtered-rows-and-freshness.vtt",
-    "demo/kit/videos/03-monthly-performance-audit.mp4",
-    "demo/kit/videos/03-monthly-performance-audit.srt",
-    "demo/kit/videos/03-monthly-performance-audit.vtt",
-    "demo/kit/videos/04-policies-and-reproducible-evidence.mp4",
-    "demo/kit/videos/04-policies-and-reproducible-evidence.srt",
-    "demo/kit/videos/04-policies-and-reproducible-evidence.vtt",
     "docs/handoff.md",
     "docs/roadmap.md",
-    "specs/0016/acceptance.md",
-    "specs/0016/artifacts/e06-formula-corrected-passed.png",
-    "specs/0016/artifacts/e06-formula-edit-stale.png",
-    "specs/0016/artifacts/e06-formula-error-failed.png",
-    "specs/0016/artifacts/e06-on-demand-export-blocked.png",
-    "specs/0016/artifacts/e06-slice2-native-followup.json",
-    "specs/0016/handoff.md",
-    "specs/0016/tasks.md",
-    "specs/0020/artifacts/p06-prepared-fixture.json",
-    "specs/0020/artifacts/p06-prepared-input.xlsx",
-    "specs/0020/artifacts/prepare_p06_fixture.py",
-    "specs/0020/handoff.md",
-    "specs/0020/plan.md",
-    "specs/0020/roadmap.md",
-    "specs/0020/tasks.md",
-    "tests/unit/test_performance_acceptance_tools.py"
+    "specs/0022/AGENTS.md",
+    "specs/0022/contracts.md",
+    "specs/0022/design_draft.md",
+    "specs/0022/handoff.md",
+    "specs/0022/plan.md",
+    "specs/0022/roadmap.md",
+    "specs/0022/spec.md",
+    "specs/0022/tasks.md",
+    "specs/README.md"
   ],
-  "project_sha256": "b30a8a3e5b56dd51cea21775b0fd18a81a23ee9ffe5b10e78e72961b9e3b4a71",
-  "reviewed_sections_sha256": "f2336a60057e2ae9af3924db2789790f5a2f2680c141a1811afc2c49688cc397"
+  "project_sha256": "ad87aab0bfb2de7d5e14ddb50ba80141ee0ca5f8d96366dc027464fb971fb08b",
+  "reviewed_sections_sha256": "866c2792f64f3755e7316780aabc67c38fd070fa6aa5dc45dfa720b41525669b"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -251,6 +179,16 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-04 — Draft QuantSmith demo integration spec
+
+- **Worked on:** Drafted proposed spec 0022 for exploring QuantSmith frontend integration of Finassert demos and reusable workflows.
+- **Stopping point:** Spec 0022 is proposed; QuantSmith inspection and architecture decision remain pending. Native control still times out after foregrounding and automation reset; restart recovery, full E-06/P-06 and native recordings remain pending.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Recover native Excel control after restart, finish the remaining E-06 navigation/calculation/race/structure/output/reopen cases, then P-06 native correction and export parity; record external review separately.
+- **Verification:** Spec 0022 is documentation-only; strict docs build, 54 local links/anchors and whitespace pass. Prior baseline: 3,795 runtime tests and 24 focused controls passed; native export-preflight and formula correction loop passed. No new native, browser, runtime or CI claim.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, PR [#35](https://github.com/thatquantguy44/finassert/pull/35).
+- **Decisions / blockers:** [Spec 0022](https://github.com/thatquantguy44/finassert/blob/main/specs/0022/spec.md) remains exploratory; QuantSmith inspection, architecture selection, implementation and cross-repository review are pending. Existing project priorities are reaffirmed.
 
 ### 2026-12-04 — Commit demo delivery and additional native acceptance evidence
 
