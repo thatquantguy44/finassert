@@ -2,13 +2,26 @@
 
 ## Current state
 
-Branch: feature/six-slice-upstream-delivery. Baseline: merged PR #19 (a644bdb).
-All six slices and local acceptance checks are complete. Draft PR #21 is ready
-for review; remote CI status is recorded on the PR.
-Proposal: https://github.com/thatquantguy44/finassert/issues/20.
-Next: review the draft PR; paired forecast accuracy is the next engineering slice.
+Original six-slice delivery is complete and merged. Current maintenance on
+`work/excel-treasury-spec0020-next-slices` / PR #35 corrects the existing installed
+smoke's obsolete sheet inventory to include spec 0013's required `Policy` sheet.
+Isolated CLI/FX/workbook/treasury verification and 56 release/XLSX tests pass.
+No financial runtime, publication, tag or downstream change was made. The
+[master handoff](../../docs/handoff.md#next-up) owns project order; E-06's remaining
+native cases are the current pickup.
 
 ## Entries
+
+### 2026-12-04 — Align the installed smoke with the Policy-sheet contract
+
+Slice 2 regression verification reproduced the previously disclosed installed
+smoke failure: the feature probe expected Summary/Results/Diagnostics, while
+spec 0013 requires Policy as well, even without supplied policy context. Updated
+only that expected inventory in scripts/verify_dist.py. The report writer and
+financial semantics are unchanged. Isolated installed CLI/FX/workbook/treasury
+checks now pass, with 56 focused release/XLSX tests. No release/tag or downstream
+operation was performed. PR #35 and the master handoff retain E-06 native cases
+as the current priority; native capture interruptions remain separate.
 
 ### 2026-11-13 — Six-slice local acceptance complete
 

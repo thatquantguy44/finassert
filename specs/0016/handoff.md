@@ -49,11 +49,11 @@
   results-sheet cells and CLI match; source and existing-sheet integrity pass.
   See [completion](artifacts/ac07-native-completion.json). Prior partial evidence
   and entries remain historical; full E-06 and external review stay open.
-- **Native stopping point:** Slice 1 table/hidden/filtered validation is complete.
-  The filtered 1904 table reaches Current with two passes and the expected failure
-  at physical row 8; actual JSON/HTML reports and CLI equality are retained in
-  [completion evidence](artifacts/e06-filtered-rows-completion.json). The fixture
-  stays filtered, with only BBB visible and the negative AAA row checked.
+- **Native stopping point:** Slice 1 is complete. Slice 2 native policy/date
+  invalidation and keyboard navigation now pass. On-demand monitoring is selected
+  with a fresh 1904 Current result; capture then timed out at Go To before any
+  source edit. Foreground/dismissal help is requested. Restore live monitoring
+  after the pending preflight case. See [progress](artifacts/e06-slice2-native-progress.json).
 - **Setup recovery:** Current HTTPS localhost:3002 serves
   `/tmp/finassert-next-slices-excel` using the existing development certificate
   and 1.0.0.1 manifest. The optional reference reader is disabled for acceptance.
@@ -77,11 +77,34 @@
   lint/format, mypy, both Excel smoke modes, shared browser and installed packages.
   Updated tests to enter/leave the focused Settings view. Seed recovery now accepts
   native numbered web-extension parts by content type (14 harness controls).
-- **Next:** Complete slice 2 native failure/race/keyboard cases and full E-06
-  regressions; record external review separately. Slice 1 is complete; full E-06
-  remains open under master ordering.
+- **Next:** Restore native capture, complete on-demand changed-source preflight
+  and the remaining calculation/race/structural/key/output/reopen host cases;
+  record external review separately. Automated regressions pass, but slice 2 and
+  full host E-06 remain open under master ordering.
 
 ## Entries
+
+### 2026-12-04 — Start slice 2 native guards and recover regressions
+
+Native policy-name editing produces Stale/Historical and disables current-result
+exports/navigation. Date interpretation changes clear the prior result/actions
+and reread a Ready preview. Restoring the policy and 1904 date choice permits a
+fresh run. Full-report focus followed by two Shift+Tab presses visibly focuses
+the row-8 action; Enter reverifies and selects F8/-400 without changing data.
+
+[Progress evidence](artifacts/e06-slice2-native-progress.json) retains these cases,
+setup failures/recoveries and the 3,789 runtime/111 browser passes, 56 release/XLSX
+passes, quality/types, both Excel smoke modes, 50,000-row stand-in, shared browser
+smoke and isolated distribution verification. Fixed only the installed smoke's
+obsolete sheet inventory to include spec 0013's required Policy sheet. Financial
+runtime and report-writer contracts are unchanged.
+
+On-demand monitoring is selected and a Current run obtained for missing-event
+preflight. Native capture then repeatedly timed out at Go To before a source
+edit; user foreground/dismissal help is requested. Remaining host cases and
+external review stay pending. No complete slice 2/full E-06 or CI claim. Next
+restore native capture and finish preflight, calculation/race/structural/key/
+protected-output/reopen cases; restore live monitoring after the preflight case.
 
 ### 2026-12-04 — Complete slice 1 native filtered-row validation
 

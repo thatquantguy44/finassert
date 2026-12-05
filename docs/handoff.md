@@ -23,11 +23,11 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Completed slice 1 native filtered-row validation on the 1904 table, retaining actual JSON/HTML reports, the synthetic input/policy and matching CLI evidence.
+- **Last worked on:** Started slice 2 with native policy/date invalidation and keyboard navigation, completed the automated regression/smoke matrix, and corrected the obsolete installed XLSX smoke sheet inventory.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
-- **Next pickup:** Complete native failure/race/keyboard cases and full E-06 regressions; record external review separately.
-- **Verification:** Native filtered 1904 reads both rows, excludes totals and reaches Current with the expected row-8 failure and two passes. Actual JSON/HTML differ only at verified_at; native and CLI report/policy objects match exactly. Acceptance-tool controls: 16 passed. Strict MkDocs, 169 local/repository links and anchors, and whitespace checks pass; no full runtime/browser regression or CI run is claimed.
-- **Stopping point:** Slice 1 is complete with retained native filtered-row evidence. Slice 2 remaining E-06 cases/regressions and external review are next; P-06, U-08 and U-09 remain open, and P-07/P-08 remain proposed follow-ons.
+- **Next pickup:** Restore native Excel capture and resume on-demand changed-source preflight, then the remaining calculation/race/structural/output/reopen cases; record external review separately.
+- **Verification:** After disclosed setup recovery, 3,789 runtime and 111 bundled browser tests pass; 56 release/XLSX tests, Ruff/format, mypy (67 source files), bundled and CDN-page/local-runtime Excel smokes, 50,000-row stand-in, shared browser smoke and isolated distribution verification pass. Native policy/date and keyboard cases pass. Strict MkDocs, 181 local/repository links and anchors, and whitespace checks pass. No complete slice 2, full host acceptance or CI claim.
+- **Stopping point:** Slice 2 is partial: policy/date invalidation, keyboard navigation and automated regressions are verified. Native capture repeatedly timed out during Go To before the on-demand source edit; foreground/dismissal help is pending. Remaining host cases and external review stay open.
 - **Branch:** `work/excel-treasury-spec0020-next-slices`, from `origin/main` at `3dfd417` (PR #34 merged).
 - **Main baseline commits:** `3dfd417` merged EGM contributor guidance in PR #34; `4a2dbcc` merged the P-05 workbook in PR #33. `f34b310` merged the P-03/P-04 audit in PR #32.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
@@ -52,6 +52,13 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   disabled for this acceptance run. No registration, permission or certificate
   trust change was made. The old temporary build paths below are historical.
 - **Slice 1 completion:** Corrected table totals open cleanly. Native 1900 hidden-row and 1904 filtered-row runs include all physical data rows and exclude totals. The filtered-out negative row remains the sole row-8 failure. Actual JSON/HTML and CLI report/policy equality are retained in [completion evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-filtered-rows-completion.json).
+- **Slice 2 progress:** Native policy/date invalidation and keyboard Enter
+  navigation reverify and select F8/-400. Automated runtime/browser/smoke/package
+  checks pass after recorded setup recovery. Native on-demand preflight and the
+  other host cases remain pending in [progress evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-slice2-native-progress.json).
+- **Native stopping state:** On-demand monitoring was selected and a fresh 1904
+  Current result observed. Go To may remain open after capture timeouts; no source
+  edit followed. Restore live monitoring after the pending preflight case.
 - **Prior verification baseline:** The earlier full suite passed 3,785 tests; 111 Excel
   browser-job tests are skipped because that bundled job was not run. The prior
   guide delivery rerun passed 3,742 runtime and all 111 Python Playwright tests.
@@ -62,15 +69,16 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   semantics, core dependencies, release/tag or downstream application. Spec 0019
   adds only the public local guide API; Spec 0018 now keeps the private reference
   local by default while offering an explicit loopback-only GitHub source.
-  Follow the [current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-filtered-row-validation-completion).
+  Follow the [current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-slice-2-native-progress-and-regression-recovery).
 
 ## Next up
 
 1. E-06 — Full Mac acceptance and regressions.
-   Slice 1 table/hidden/filtered acceptance is complete, including actual filtered
-   1904 reports and CLI equality. Complete slice 2's remaining native failure/
-   race/keyboard cases and full E-06 regressions; record external review separately.
-   Earlier small 1900/1904 correction/export loops and ribbon launches remain verified.
+   Slice 1 is complete. Slice 2 native policy/date invalidation and keyboard
+   navigation now pass, along with the full automated regression/smoke matrix.
+   Restore native capture and finish on-demand preflight, calculation, concurrent
+   edits, structural/key/missing-series, protected output and pane-reopen cases.
+   Record external review separately; full host acceptance remains open.
 2. Performance and backtest integrity — 0020.
    P-02 fixtures, P-03 AC-01/AC-02 acceptance and P-04 composite rule, starter
    policy and configured/effective parameter export are complete. P-05 now
@@ -99,8 +107,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "d501eada0e059d3f4c97cd1ddf362fead844f50a",
+  "prior_head": "b0f191286a94f7b55534179c5fce39e644b527c0",
   "recent_commits": [
+    {
+      "commit": "b0f191286a94f7b55534179c5fce39e644b527c0",
+      "subject": "test(excel): complete native filtered-row acceptance slice"
+    },
     {
       "commit": "d501eada0e059d3f4c97cd1ddf362fead844f50a",
       "subject": "fix(excel): repair acceptance table fixtures and record next slices"
@@ -116,29 +128,23 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "f34b310d01ccb74ac98909c2e41bc1609e6a5ded",
       "subject": "Merge pull request #32 from thatquantguy44/spec/0020-quant-model-assurance"
-    },
-    {
-      "commit": "8f14c66dc34a909a22a478607f7e0fe0ed377225",
-      "subject": "Merge pull request #30 from thatquantguy44/feature/excel-e06-mac-acceptance"
     }
   ],
   "changed_paths": [
     "docs/handoff.md",
     "docs/roadmap.md",
+    "scripts/verify_dist.py",
+    "specs/0015/handoff.md",
+    "specs/0015/tasks.md",
     "specs/0016/acceptance.md",
     "specs/0016/artifacts/README.md",
-    "specs/0016/artifacts/e06-filtered-1904-cli.json",
-    "specs/0016/artifacts/e06-filtered-1904-input.xlsx",
-    "specs/0016/artifacts/e06-filtered-1904-policy.yml",
-    "specs/0016/artifacts/e06-filtered-1904-report.html",
-    "specs/0016/artifacts/e06-filtered-1904-report.json",
-    "specs/0016/artifacts/e06-filtered-rows-completion.json",
+    "specs/0016/artifacts/e06-slice2-native-progress.json",
     "specs/0016/handoff.md",
     "specs/0016/roadmap.md",
     "specs/0016/tasks.md"
   ],
-  "project_sha256": "c3e42c8fc6c832e809c8e8846167f6888acff25ab17b95d92ac6468c9b1208bc",
-  "reviewed_sections_sha256": "9a0e8a115d50e84f02c6d0ac9a4320ee7407a995aed0c0715a58905f30ceb19c"
+  "project_sha256": "746c54f521c4c6d9a6cf3a66205da263c8e48e871ec85b8a4f48e5d29eaa5064",
+  "reviewed_sections_sha256": "e92366cb3853d7acd1f4dd9ce5baafa9aa09ecc70915aecb8687d18242ed9b17"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -157,6 +163,16 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-04 — Start slice 2 native guards and recover regressions
+
+- **Worked on:** Started slice 2 with native policy/date invalidation and keyboard navigation, completed the automated regression/smoke matrix, and corrected the obsolete installed XLSX smoke sheet inventory.
+- **Stopping point:** Slice 2 is partial: policy/date invalidation, keyboard navigation and automated regressions are verified. Native capture repeatedly timed out during Go To before the on-demand source edit; foreground/dismissal help is pending. Remaining host cases and external review stay open.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Restore native Excel capture and resume on-demand changed-source preflight, then the remaining calculation/race/structural/output/reopen cases; record external review separately.
+- **Verification:** After disclosed setup recovery, 3,789 runtime and 111 bundled browser tests pass; 56 release/XLSX tests, Ruff/format, mypy (67 source files), bundled and CDN-page/local-runtime Excel smokes, 50,000-row stand-in, shared browser smoke and isolated distribution verification pass. Native policy/date and keyboard cases pass. Strict MkDocs, 181 local/repository links and anchors, and whitespace checks pass. No complete slice 2, full host acceptance or CI claim.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, PR [#35](https://github.com/thatquantguy44/finassert/pull/35).
+- **Decisions / blockers:** The installed smoke now expects spec 0013's required Policy sheet; financial runtime and report-writer behavior are unchanged. Initial MCP/browser setup failures, the stale smoke expectation and native capture interruptions are retained. Automated stand-in passes do not close unobserved native cases. The six-slice order and E-06 priority are reaffirmed.
 
 ### 2026-12-04 — Complete slice 1 native filtered-row validation
 

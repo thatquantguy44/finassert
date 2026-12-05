@@ -14,7 +14,7 @@ and source integrity now pass. The small native 1900 correction/Stale/reread/pas
 export/CLI loop is also verified. The native 1904 repeat and full automated
 regressions passed on 2026-11-20. Slice 1 table/hidden/filtered acceptance is now
 complete; finish the remaining failure/race/keyboard rows from the
-[current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-filtered-row-validation-completion).
+[current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-slice-2-native-progress-and-regression-recovery).
 The task pane also has a workbook-first visual refresh and a schema-valid Home
 ribbon launcher: validation opens the normal workflow and Settings opens a focused
 in-pane settings view. Native Home visibility and both launch actions were
@@ -54,7 +54,9 @@ Next engineering work:
    now passes with actual export/CLI/integrity evidence, including the native
    1904 repeat. Slice 1 table/hidden/filtered validation now passes with actual
    filtered 1904 JSON/HTML and exact CLI report/policy equality. Next are slice 2's
-   native failure/race/keyboard cases and full E-06 regressions.
+   remaining native failure/race cases. Policy/date invalidation and keyboard
+   selection now pass; automated runtime/browser/smoke/package regressions pass.
+   Native capture is blocked at Go To before on-demand changed-source preflight.
    Range mode requires stable ExcelApi 1.13; table mode keeps the 1.7 floor.
 2. Continue the first [0020 performance and backtest integrity](handoff.md#next-up)
    milestone. P-02 fixtures are complete; P-03 AC-01/AC-02 and P-04 rule,

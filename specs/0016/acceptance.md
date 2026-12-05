@@ -48,10 +48,10 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 | Fixed offset range | C7:H20-style bounds and physical row numbers preserved | PASS: native Sheet1!C7:H9, header 7, two physical/parsed rows, six columns; retained failure points to row 8. |
 | Filter/hidden rows | All physical data rows included and policy visible | PASS: hidden row 9 included in native 1900; filtered-out AAA at row 8 included in native 1904 under Filter Mode. Saved policy visible; Current with one expected row-8 failure and two passes. Actual JSON/HTML and CLI retained in [slice 1](artifacts/e06-filtered-rows-completion.json). |
 | Financial failure | Negative market value fails at the correct row | PASS: Current, one failed/two passed; market_value -400 at row 8, one retained violation/cap 20. |
-| Navigate | Click/keyboard selects that row/cell without changing values | Click PASS: retained row-8 finding selects F8/-400 with fresh preflight; saved source unchanged. Keyboard case pending. |
+| Navigate | Click/keyboard selects that row/cell without changing values | PASS: native click and keyboard Enter activation both reverify and select F8/-400. Keyboard focus was reached with Shift+Tab and visibly confirmed; status says source data was not changed. See [slice 2 progress](artifacts/e06-slice2-native-progress.json). |
 | Correct in Excel | Old result visibly stale; current export disabled | PASS: native F8 edit produced Stale; HTML/JSON/results export and navigation disabled. Corrected numeric F8=400 verified by reread and saved file. |
 | Rerun | New source read; corrected input passes the intended policy | PASS: 1900 source reread displayed 400 and both dates 2026-01-01; Current with three passes. |
-| Policy/date edit | Prior result stale even when source values are unchanged | pending |
+| Policy/date edit | Prior result stale even when source values are unchanged | PASS: policy-name edit makes the result Stale/Historical and disables exports/navigation. Date interpretation change clears the old result/actions and rereads a Ready preview. Correct policy/1904 interpretation restored and rerun. See [slice 2 progress](artifacts/e06-slice2-native-progress.json). |
 | 1900 and 1904 | Same intended date, explicit interpretation in evidence | PASS: both native epochs show 2026-01-01; 1904 full small loop and export/CLI parity retained in the demo record. |
 | Formula/calc state | Recalculation invalidates; pending/manual mode handled explicitly | Automatic/Done observed; formula/recalc/manual/pending cases pending. |
 | Mid-read edit | No mixed/obsolete candidate becomes Current | pending |
@@ -83,6 +83,45 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 
 A successful Office stand-in run does not complete this record. Add Windows/web
 records separately if those platforms become delivery targets.
+
+## 2026-12-04 slice 2 native progress and regression recovery
+
+[Progress evidence](artifacts/e06-slice2-native-progress.json) records three
+completed native cases on Excel 16.115.3: policy invalidation, date invalidation
+and keyboard navigation. Editing the policy name makes the prior result Stale/
+Historical and disables current-result actions. Changing 1904 to 1900 clears
+the old result/actions and rereads a Ready preview; restoring the original
+policy and 1904 interpretation permits a fresh Current run. Opening the full
+report, pressing Shift+Tab twice to the visibly focused diagnostic action, then
+Enter reverified and selected F8/-400 without changing source data.
+
+For the missing/delayed-event case, on-demand monitoring was selected and a
+fresh Current run explicitly displayed that live alerts are off. Native capture
+then timed out repeatedly during Go To, before a source edit was attempted.
+Foreground/dismissal help was requested; no recovery or successful preflight
+case is inferred. Last known pane configuration is on demand; restore live
+monitoring after completing that case. Calculation, concurrent-edit, structural,
+key/missing-series, protected/read-only output and pane-reopen host cases remain
+pending. **Slice 2 and full E-06 remain open.**
+
+Automated verification after disclosed setup recovery: **3,789 runtime tests**
+and **111 bundled browser tests** pass, plus 56 release/XLSX tests, Ruff/format,
+mypy for 67 source files, both Excel smoke modes and the shared browser smoke.
+The bundled Office stand-in's 50,000-row test has exact three weight/three NAV
+failed groups, clean data checks and unchanged inputs. Its 5/606/900 ms
+write/read/check timings are not native Excel measurements. The CDN-page smoke
+uses local runtime files and does not prove external CDN availability.
+
+The initial runtime run had one MCP import failure from an old installed wheel;
+installing the current checkout wheel in the repository environment resolved it.
+The initial 111 browser setup errors shared one missing pinned Chromium binary;
+installing the matching official Playwright 1.55.0 binary resolved them.
+Installed-distribution verification also exposed an obsolete three-sheet smoke
+expectation: spec 0013 requires the `Policy` sheet even for a report without
+policy context. Correcting only that assertion makes isolated CLI/FX/workbook/
+treasury checks pass. No financial runtime or report-writer contract changed.
+Native cases are not checked off by these automated results, and external review
+is still separate.
 
 ## 2026-12-04 filtered-row validation completion
 

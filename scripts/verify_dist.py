@@ -152,7 +152,7 @@ assert report.results[0].metadata['financial_units']['fx_rates'][0]['source'] ==
 write_report_xlsx(report, 'installed-report.xlsx')
 from openpyxl import Workbook, load_workbook
 book = load_workbook('installed-report.xlsx')
-assert book.sheetnames == ['Summary', 'Results', 'Diagnostics']
+assert book.sheetnames == ['Summary', 'Results', 'Policy', 'Diagnostics']
 book.close()
 book = Workbook()
 book.active.title = 'Positions'

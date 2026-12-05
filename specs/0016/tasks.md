@@ -118,6 +118,17 @@ without skipping its dependencies. Check completion only with recorded evidence.
     [completion and retained inputs](artifacts/e06-filtered-rows-completion.json).
   - [ ] Complete slice 2's remaining native failure/race/keyboard cases and full
     E-06 regressions. Record external review separately.
+    - [x] Native policy/date invalidation and keyboard activation of the retained
+      row-8 diagnostic: preflight selects F8/-400 without changing source data.
+    - [x] Automated runtime 3,789/browser 111 tests, 56 release/XLSX tests,
+      lint/format/types, both Excel smoke modes, 50,000-row stand-in and shared
+      browser smoke pass. The obsolete installed smoke sheet inventory is fixed;
+      isolated distribution verification passes. Initial setup failures and
+      recoveries are retained in [slice 2 progress](artifacts/e06-slice2-native-progress.json).
+    - [ ] Finish on-demand changed-source preflight, calculation, mid-read/race,
+      structural/key/missing-series, protected/read-only output and pane-reopen
+      native cases. Capture is currently blocked at Go To; user assistance is
+      requested. Automated passes do not complete these host observations.
 
 ## Acceptance ledger
 

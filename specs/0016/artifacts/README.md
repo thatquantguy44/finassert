@@ -11,6 +11,21 @@ E-04/E-05 focused evidence and the E-06 Mac preflight are retained below;
 the full host gate is still open. Current pickup is in the
 [acceptance record](../acceptance.md#ac-07-immediate-pickup).
 
+## Slice 2 native progress and regressions
+
+[e06-slice2-native-progress.json](e06-slice2-native-progress.json) records native
+policy/date invalidation and keyboard activation selecting F8/-400 after a
+fresh preflight. On-demand monitoring is configured for the next case, but
+native capture timed out at Go To before the source edit. Remaining native
+cases, slice 2 and full E-06 stay open; restore live monitoring after that case.
+
+After recorded setup recoveries, all 3,789 runtime and 111 bundled browser tests
+pass. Fifty-six release/XLSX tests, lint/format/types, both Excel smoke modes,
+the 50,000-row Office stand-in, shared browser smoke and isolated installed
+distribution verification pass. The installed smoke now expects the `Policy`
+sheet required by spec 0013. Initial import/browser setup and obsolete smoke
+failures are disclosed separately; no native case is inferred from stand-ins.
+
 ## Slice 1 native filtered-row completion
 
 [e06-filtered-rows-completion.json](e06-filtered-rows-completion.json) closes
