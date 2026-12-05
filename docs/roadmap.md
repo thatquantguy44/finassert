@@ -12,8 +12,9 @@ merged into main. E-06 now has synthetic fixtures, retained-export/CLI tooling
 and Mac automated preflight. Native scale, verified capture, exports/CLI parity
 and source integrity now pass. The small native 1900 correction/Stale/reread/pass/
 export/CLI loop is also verified. The native 1904 repeat and full automated
-regressions passed on 2026-11-20. Finish the table/hidden/failure/race/keyboard rows from the
-[current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#current-pickup-and-retained-native-files).
+regressions passed on 2026-11-20. Slice 1 table/hidden/filtered acceptance is now
+complete; finish the remaining failure/race/keyboard rows from the
+[current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-filtered-row-validation-completion).
 The task pane also has a workbook-first visual refresh and a schema-valid Home
 ribbon launcher: validation opens the normal workflow and Settings opens a focused
 in-pane settings view. Native Home visibility and both launch actions were
@@ -51,9 +52,9 @@ Next engineering work:
    E-04 now adds guarded bounded diagnostic navigation with native F8 evidence.
    E-05 adds verified evidence/safe output. E-06's native 1900 correction loop
    now passes with actual export/CLI/integrity evidence, including the native
-   1904 repeat. Clean table opening and a 1900 table run including the hidden
-   row and excluding totals now pass. Next are filtered-row validation and
-   remaining failure/race/keyboard cases.
+   1904 repeat. Slice 1 table/hidden/filtered validation now passes with actual
+   filtered 1904 JSON/HTML and exact CLI report/policy equality. Next are slice 2's
+   native failure/race/keyboard cases and full E-06 regressions.
    Range mode requires stable ExcelApi 1.13; table mode keeps the 1.7 floor.
 2. Continue the first [0020 performance and backtest integrity](handoff.md#next-up)
    milestone. P-02 fixtures are complete; P-03 AC-01/AC-02 and P-04 rule,
@@ -76,8 +77,8 @@ P-06 native correction and export/CLI parity; U-08; U-09. The
 [branch sequence](https://github.com/thatquantguy44/finassert/blob/main/specs/0020/plan.md#authorized-branch-sequence-2026-12-04)
 then returns to proposed 0020 P-07 point-in-time evidence design and P-08
 minimum-variance assurance/reference-solver design. Native table progress is
-[retained separately](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-table-fixture-recovery.json);
-none of the six slices is closed by branch creation.
+[retained separately](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-filtered-rows-completion.json);
+slice 1 is complete and the remaining five slices keep their agreed order.
 
 Additional project work:
 

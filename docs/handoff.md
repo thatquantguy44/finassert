@@ -23,17 +23,18 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Created the six-slice work branch from current main and repaired the E-06 synthetic table totals definition; observed native 1900 table/hidden-row/totals behavior.
+- **Last worked on:** Completed slice 1 native filtered-row validation on the 1904 table, retaining actual JSON/HTML reports, the synthetic input/policy and matching CLI evidence.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
-- **Next pickup:** Finish native filtered-row validation, then the remaining failure/race/keyboard cases; record external review separately.
-- **Verification:** Acceptance-tool controls: 16 passed. Focused Ruff/format and whitespace checks pass. Native 1900 table read/run reached Current with the expected one failure and two passes; filtered 1904 clean opening is observed, but its binding/run is pending after capture failures. Strict MkDocs and 119 local/repository links and anchors pass; no full regression, CI or new export-parity claim.
-- **Stopping point:** The branch and six-slice sequence are recorded; the table fixture repair and partial native acceptance are complete. Filtered-row validation, remaining E-06, P-06, U-08 and U-09 remain open; P-07/P-08 remain proposed follow-ons.
+- **Next pickup:** Complete native failure/race/keyboard cases and full E-06 regressions; record external review separately.
+- **Verification:** Native filtered 1904 reads both rows, excludes totals and reaches Current with the expected row-8 failure and two passes. Actual JSON/HTML differ only at verified_at; native and CLI report/policy objects match exactly. Acceptance-tool controls: 16 passed. Strict MkDocs, 169 local/repository links and anchors, and whitespace checks pass; no full runtime/browser regression or CI run is claimed.
+- **Stopping point:** Slice 1 is complete with retained native filtered-row evidence. Slice 2 remaining E-06 cases/regressions and external review are next; P-06, U-08 and U-09 remain open, and P-07/P-08 remain proposed follow-ons.
 - **Branch:** `work/excel-treasury-spec0020-next-slices`, from `origin/main` at `3dfd417` (PR #34 merged).
 - **Main baseline commits:** `3dfd417` merged EGM contributor guidance in PR #34; `4a2dbcc` merged the P-05 workbook in PR #33. `f34b310` merged the P-03/P-04 audit in PR #32.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
   Native scale/exports/CLI/integrity and the small 1900 correction loop are verified.
   Native ribbon visibility and both launch routes are now observed. Full E-06,
-  native table/hidden/failure/race/keyboard coverage and external review remain.
+  native failure/race/keyboard coverage and external review remain. Slice 1
+  table/hidden/filtered coverage is complete with retained native/CLI evidence.
 - **AC-07 evidence:** [Completion](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/ac07-native-completion.json),
   actual [JSON](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/ac07-native-passed-report.json)
   and [HTML](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/ac07-native-passed-report.html)
@@ -50,7 +51,7 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   certificate and installed 1.0.0.1 manifest. The optional QuantSmith reader is
   disabled for this acceptance run. No registration, permission or certificate
   trust change was made. The old temporary build paths below are historical.
-- **Fixture recovery:** The table totals sentinel now uses matching custom table/cell formulas and opens cleanly. Sixteen harness controls pass. The new 1900 table read/run includes hidden row 9, excludes totals and retains the expected row-8 failure. Filtered 1904 clean opening is observed; validation remains pending. See [partial evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-table-fixture-recovery.json).
+- **Slice 1 completion:** Corrected table totals open cleanly. Native 1900 hidden-row and 1904 filtered-row runs include all physical data rows and exclude totals. The filtered-out negative row remains the sole row-8 failure. Actual JSON/HTML and CLI report/policy equality are retained in [completion evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-filtered-rows-completion.json).
 - **Prior verification baseline:** The earlier full suite passed 3,785 tests; 111 Excel
   browser-job tests are skipped because that bundled job was not run. The prior
   guide delivery rerun passed 3,742 runtime and all 111 Python Playwright tests.
@@ -61,15 +62,15 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   semantics, core dependencies, release/tag or downstream application. Spec 0019
   adds only the public local guide API; Spec 0018 now keeps the private reference
   local by default while offering an explicit loopback-only GitHub source.
-  Follow the [current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#ac-07-immediate-pickup).
+  Follow the [current pickup](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/acceptance.md#2026-12-04-filtered-row-validation-completion).
 
 ## Next up
 
 1. E-06 — Full Mac acceptance and regressions.
-   Clean table opening and a native 1900 table/hidden-row/totals run now pass.
-   Finish native filtered-row validation and remaining failure/race/keyboard
-   cases; retain actual evidence and record external review. Earlier small
-   1900/1904 correction/export loops and Home-ribbon launches remain verified.
+   Slice 1 table/hidden/filtered acceptance is complete, including actual filtered
+   1904 reports and CLI equality. Complete slice 2's remaining native failure/
+   race/keyboard cases and full E-06 regressions; record external review separately.
+   Earlier small 1900/1904 correction/export loops and ribbon launches remain verified.
 2. Performance and backtest integrity — 0020.
    P-02 fixtures, P-03 AC-01/AC-02 acceptance and P-04 composite rule, starter
    policy and configured/effective parameter export are complete. P-05 now
@@ -98,8 +99,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
+  "prior_head": "d501eada0e059d3f4c97cd1ddf362fead844f50a",
   "recent_commits": [
+    {
+      "commit": "d501eada0e059d3f4c97cd1ddf362fead844f50a",
+      "subject": "fix(excel): repair acceptance table fixtures and record next slices"
+    },
     {
       "commit": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
       "subject": "Merge pull request #34 from thatquantguy44/spec/0021-elephant-goldfish-model"
@@ -115,26 +120,25 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "8f14c66dc34a909a22a478607f7e0fe0ed377225",
       "subject": "Merge pull request #30 from thatquantguy44/feature/excel-e06-mac-acceptance"
-    },
-    {
-      "commit": "dcc2362db7c69dc12fc2212477943b99aaf92fcf",
-      "subject": "Merge pull request #29 from thatquantguy44/feature/excel-e06-mac-acceptance"
     }
   ],
   "changed_paths": [
     "docs/handoff.md",
     "docs/roadmap.md",
     "specs/0016/acceptance.md",
-    "specs/0016/artifacts/e06-table-fixture-recovery.json",
-    "specs/0016/artifacts/prepare_e06_fixtures.py",
+    "specs/0016/artifacts/README.md",
+    "specs/0016/artifacts/e06-filtered-1904-cli.json",
+    "specs/0016/artifacts/e06-filtered-1904-input.xlsx",
+    "specs/0016/artifacts/e06-filtered-1904-policy.yml",
+    "specs/0016/artifacts/e06-filtered-1904-report.html",
+    "specs/0016/artifacts/e06-filtered-1904-report.json",
+    "specs/0016/artifacts/e06-filtered-rows-completion.json",
     "specs/0016/handoff.md",
-    "specs/0016/tasks.md",
-    "specs/0020/handoff.md",
-    "specs/0020/plan.md",
-    "tests/unit/test_excel_acceptance_tools.py"
+    "specs/0016/roadmap.md",
+    "specs/0016/tasks.md"
   ],
-  "project_sha256": "8fcf8744fd9c60758e4ac8ac190797f389857794cc48264dd5a3a75e3a24ce7a",
-  "reviewed_sections_sha256": "f38130d3b882a7fe326395019c9f2e37b1f38909ee9c773d34e0c1a8d0387372"
+  "project_sha256": "c3e42c8fc6c832e809c8e8846167f6888acff25ab17b95d92ac6468c9b1208bc",
+  "reviewed_sections_sha256": "9a0e8a115d50e84f02c6d0ac9a4320ee7407a995aed0c0715a58905f30ceb19c"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -153,6 +157,16 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-04 — Complete slice 1 native filtered-row validation
+
+- **Worked on:** Completed slice 1 native filtered-row validation on the 1904 table, retaining actual JSON/HTML reports, the synthetic input/policy and matching CLI evidence.
+- **Stopping point:** Slice 1 is complete with retained native filtered-row evidence. Slice 2 remaining E-06 cases/regressions and external review are next; P-06, U-08 and U-09 remain open, and P-07/P-08 remain proposed follow-ons.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Complete native failure/race/keyboard cases and full E-06 regressions; record external review separately.
+- **Verification:** Native filtered 1904 reads both rows, excludes totals and reaches Current with the expected row-8 failure and two passes. Actual JSON/HTML differ only at verified_at; native and CLI report/policy objects match exactly. Acceptance-tool controls: 16 passed. Strict MkDocs, 169 local/repository links and anchors, and whitespace checks pass; no full runtime/browser regression or CI run is claimed.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, PR [#35](https://github.com/thatquantguy44/finassert/pull/35).
+- **Decisions / blockers:** Earlier capture failures remain historical. The actual filtered-row run and downloads now complete without production-code, registration, permission or trust changes. Source-file byte identity is checked; no saved live-workbook/source-cell or results-sheet parity claim for this fixture. Overall E-06 remains first and the other five branch slices keep their agreed order.
 
 ### 2026-12-04 — Start the six-slice branch and repair native table fixtures
 

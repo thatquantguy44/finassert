@@ -80,7 +80,7 @@ without skipping its dependencies. Check completion only with recorded evidence.
   docs/support claims and the local/master handoffs. Record review status separately.
   Linux automated preflight and 50,000-row Office stand-in evidence are recorded
   in [acceptance.md](acceptance.md#2026-11-15-automated-preflight-linux). The remaining
-  table/hidden/failure/race/keyboard workflow and external review remain pending. Native
+  failure/race/keyboard workflow and external review remain pending. Native
   scale timings, exports and CLI tie-out are now verified below.
   - [x] Prepare synthetic 1900/1904 workbooks and policy identities; add a
     retained-export verifier using the actual CLI. Ten controls verify both
@@ -112,15 +112,18 @@ without skipping its dependencies. Check completion only with recorded evidence.
   - [x] Repair the synthetic table totals definition and observe clean opening
     plus a native 1900 table run with hidden row 9 included and totals excluded.
     Sixteen harness controls pass; see the [partial native evidence](artifacts/e06-table-fixture-recovery.json).
-  - [ ] Complete filtered-row validation and remaining native failure/race/
-    keyboard cases. The filtered 1904 fixture opens cleanly; its binding/run
-    remains pending after native capture failures. Record review separately.
+  - [x] Complete slice 1 native filtered-row validation. The 1904 table includes
+    filtered-out AAA at physical row 8, excludes totals and reaches Current with
+    the expected one failure/two passes. Actual JSON/HTML and the CLI agree;
+    [completion and retained inputs](artifacts/e06-filtered-rows-completion.json).
+  - [ ] Complete slice 2's remaining native failure/race/keyboard cases and full
+    E-06 regressions. Record external review separately.
 
 ## Acceptance ledger
 
 | Criterion | State | Evidence required |
 | --- | --- | --- |
-| AC-01 | verified for E-02 | Browser guards/geometry fixtures and native table/range capture; see E-02 evidence |
+| AC-01 | verified for E-02 and E-06 slice 1 | Browser guards/geometry fixtures and native table/range capture; native hidden/filtered inclusion and totals exclusion in the [slice 1 completion](artifacts/e06-filtered-rows-completion.json) |
 | AC-02 | verified for E-03 | Browser races/invalidation plus native edit → Stale → fresh Current run |
 | AC-03 | verified for E-03–E-05 | Configured export/navigation preflight, immutable snapshot provenance, staged output and failed-write recovery |
 | AC-04 | verified for E-04 | 13 identity tests, 19 browser cases and focused native F8 navigation/correction/rerun |

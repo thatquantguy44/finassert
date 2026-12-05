@@ -15,7 +15,10 @@ an export/CLI verifier and current Mac automated preflight. Native 50,000-row
 diagnostics, stable capture, retained exports/CLI parity and integrity are now
 verified. The small 1900 correction/Stale/reread/pass/export/CLI loop now also
 passes. Native 1904 correction/export/CLI parity also passed on 2026-11-20.
-Table/hidden/failure/race/keyboard cases keep the full host gate open.
+Slice 1 native table/hidden/filtered acceptance is complete; actual filtered
+1904 JSON/HTML and CLI report/policy equality are [retained](artifacts/e06-filtered-rows-completion.json).
+Failure/race/keyboard cases, full regressions and external review keep the host
+gate open.
 The Home-ribbon validation/settings launcher is schema-validated; native visibility
 and both launch routes were observed on 2026-11-20.
 See [tasks.md](tasks.md) and
@@ -23,9 +26,9 @@ See [tasks.md](tasks.md) and
 
 ## Next milestone
 
-Complete table/hidden/failure/race/keyboard cases after the verified 1900/1904
-small workflows; follow the
-[immediate pickup](acceptance.md#ac-07-immediate-pickup).
+Complete slice 2 failure/race/keyboard cases after the verified slice 1 and
+1900/1904 small workflows; follow the
+[immediate pickup](acceptance.md#2026-12-04-filtered-row-validation-completion).
 Complete E-06 full Mac workflow/scale/CLI acceptance; retain the
 acceptance evidence and review the implementation.
 Only then describe the tested Mac build as supported. Add Windows/web acceptance

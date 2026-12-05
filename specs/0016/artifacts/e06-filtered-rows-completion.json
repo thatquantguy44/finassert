@@ -1,0 +1,137 @@
+{
+  "recorded_date": "2026-12-04",
+  "status": "PASS",
+  "scope": "Slice 1 complete: clean table opening, hidden/filtered inclusion, physical row identity and totals exclusion. Full E-06 remains open.",
+  "repository_commit": "d501eada0e059d3f4c97cd1ddf362fead844f50a",
+  "branch": "work/excel-treasury-spec0020-next-slices",
+  "pull_request": 35,
+  "prior_record": "e06-table-fixture-recovery.json",
+  "host": {
+    "application": "Microsoft Excel for Mac",
+    "version": "16.115.3",
+    "build": "16.115.26112915",
+    "version_source": "Installed application Info.plist"
+  },
+  "build": {
+    "origin": "https://localhost:3002",
+    "page_sha256": "05f16e2a0ed78fab2e4c8899998faf6807448094a4c4b9041a608910ed64700b",
+    "manifest_sha256": "2b1d417299b76717db57c775dce059efcc30f2364f4095311e80d50daab95d38",
+    "runtime": "Bundled Pyodide 0.27.7 / finassert 0.1.0",
+    "optional_reference": "disabled"
+  },
+  "native_observations": {
+    "fixture": "filtered-holdings-1904.xlsx from the prior record; unchanged byte identity",
+    "filter": "Excel status bar says Filter Mode. Ticker header shows the active filter; the sheet displays row 7 then row 9 (BBB), with row 8 (AAA) hidden.",
+    "totals": "Visible row 10 retains -99999; captured source ends at row 9.",
+    "source": {
+      "address": "'Holdings O''Brien'!C7:H9",
+      "captured_at": "2026-12-05T01:49:05.314Z",
+      "column_count": 6,
+      "data_row_count": 2,
+      "date_system": "1904",
+      "date_system_source": "user",
+      "header_row": 7,
+      "hidden_rows": "include_all",
+      "kind": "table",
+      "physical_data_row_count": 2,
+      "schema_version": 1,
+      "snapshot_sha256": "sha256:54a302bbbe3c5f3ff764e48bbc777349a3afe708bb8b9dab038014230b6c91ba",
+      "table_id": "{00000000-000C-0000-FFFF-FFFF00000000}",
+      "table_name": "AcceptanceHoldings",
+      "verified_at": "2026-12-05T01:49:17.757Z",
+      "worksheet_id": "{00000000-0001-0000-0000-000000000000}",
+      "worksheet_name": "Holdings O'Brien"
+    },
+    "preview_rows": [
+      {
+        "physical_row": 8,
+        "ticker": "AAA",
+        "weight": "0.4",
+        "market_value": -400,
+        "date": "2026-01-01"
+      },
+      {
+        "physical_row": 9,
+        "ticker": "BBB",
+        "weight": "0.6",
+        "market_value": 600,
+        "date": "2026-01-01"
+      }
+    ],
+    "policy": "Loaded the checks saved in the workbook: Long-only holdings, three checks.",
+    "result_freshness": "Current",
+    "run_verified_at": "2026-12-05T01:49:05.444Z",
+    "counts_by_outcome": {
+      "error": 0,
+      "failed": 1,
+      "passed": 2,
+      "skipped": 0
+    },
+    "failure": {
+      "column": "market_value",
+      "physical_row": 8,
+      "value": -400,
+      "checked_count": 2,
+      "diagnostic_total": 1,
+      "cap": 20,
+      "shown": 1,
+      "truncated": false
+    },
+    "navigation_control": "Select cell in row 8 (row 8); activation is outside this slice.",
+    "json_download": "Actual native Download report (JSON), saved through Excel dialog; source/policy reverified at 2026-12-05T01:49:17.757Z",
+    "html_download": "Actual native Download report (HTML), saved through Excel dialog; source/policy reverified at 2026-12-05T01:51:14.614Z"
+  },
+  "verification": {
+    "fixture_epoch": "1904",
+    "fixture_filter": {
+      "column": "ticker",
+      "column_id": 1,
+      "allowed_values": [
+        "BBB"
+      ],
+      "worksheet_filter_mode": true,
+      "row_8_hidden": true,
+      "row_9_hidden": false
+    },
+    "table_ref": "C7:H10",
+    "filter_ref": "C7:H9",
+    "validated_ref": "C7:H9",
+    "native_json_html_equal_except_verified_at": true,
+    "actual_cli_exit": 1,
+    "cli_exit_reason": "Expected seeded financial failure",
+    "native_cli_report_exactly_equal": true,
+    "native_cli_policy_exactly_equal": true,
+    "initial_fixture_sha256_matches_prior_record": true,
+    "source_file_unchanged": true,
+    "source_file_integrity_scope": "Byte identity of the on-disk fixture before/after native validation/download. No saved live-workbook/source-cell comparison or worksheet export is claimed.",
+    "cli_command": "PYTHONPATH=src .venv/bin/python -m finassert check --input specs/0016/artifacts/e06-filtered-1904-input.xlsx --sheet \"Holdings O'Brien\" --header-row 7 --max-row 9 --config specs/0016/artifacts/e06-filtered-1904-policy.yml --output /tmp/finassert-filtered-1904-replay.json",
+    "comparison": "Compare report and policy objects exactly with e06-filtered-1904-report.json; CLI input locator and timestamps differ. HTML differs from native JSON only at input.excel.verified_at.",
+    "acceptance_controls": "16 passed in 1.39s",
+    "documentation": "Strict MkDocs and 169 local/repository links and anchors passed",
+    "whitespace": "git diff --check passed"
+  },
+  "files_sha256": {
+    "e06-filtered-1904-input.xlsx": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469",
+    "e06-filtered-1904-policy.yml": "4ea32b1899100b4ed1786d323302273adcefe35dfeb92c6ea7318eb08617eafe",
+    "e06-filtered-1904-report.json": "04a1be971b3755fd1b5aab32bd2ad32763b501c315065d5be10ef68c3e66ea87",
+    "e06-filtered-1904-report.html": "c9d857c7992a93fa51e695bbe5ad730ae3b488fff392ad77cf93652b91ef473f",
+    "e06-filtered-1904-cli.json": "6e4dd7168b89e94ce06cf28839504de9b47d23b10788713c3ab50933ec35f268"
+  },
+  "interruptions": [
+    "The 1904 menu option required Return to commit its selection before binding.",
+    "The first JSON Save dialog opened in a non-writable temporary location; selecting Downloads enabled Save.",
+    "An optional HTML-export state capture failed once with ScreenCaptureKit -3811. Reacquiring Excel exposed the pending Save dialog; the actual HTML download then completed."
+  ],
+  "not_claimed": [
+    "Full E-06",
+    "Remaining native failure/race/keyboard cases",
+    "Results-sheet export parity for this fixture",
+    "Saved live-workbook source/unrelated-cell integrity",
+    "External review",
+    "P-06",
+    "U-08",
+    "U-09",
+    "P-07/P-08 implementation",
+    "Full runtime/browser regression suite or CI for this checkpoint"
+  ]
+}

@@ -49,11 +49,11 @@
   results-sheet cells and CLI match; source and existing-sheet integrity pass.
   See [completion](artifacts/ac07-native-completion.json). Prior partial evidence
   and entries remain historical; full E-06 and external review stay open.
-- **Native stopping point:** The disposable filtered 1904 table fixture opens
-  cleanly with the current pane, but date selection/binding/run remains pending
-  after native capture failures. The 1900 table run passes its expected acceptance
-  behavior; see the newest entry and partial evidence. Earlier saved demo/export
-  records below remain historical evidence, not results from this session.
+- **Native stopping point:** Slice 1 table/hidden/filtered validation is complete.
+  The filtered 1904 table reaches Current with two passes and the expected failure
+  at physical row 8; actual JSON/HTML reports and CLI equality are retained in
+  [completion evidence](artifacts/e06-filtered-rows-completion.json). The fixture
+  stays filtered, with only BBB visible and the negative AAA row checked.
 - **Setup recovery:** Current HTTPS localhost:3002 serves
   `/tmp/finassert-next-slices-excel` using the existing development certificate
   and 1.0.0.1 manifest. The optional reference reader is disabled for acceptance.
@@ -77,11 +77,30 @@
   lint/format, mypy, both Excel smoke modes, shared browser and installed packages.
   Updated tests to enter/leave the focused Settings view. Seed recovery now accepts
   native numbered web-extension parts by content type (14 harness controls).
-- **Next:** Finish native filtered-row validation, then remaining failure/race/
-  keyboard cases and external review. Clean table opening and native 1900
-  hidden-row/totals behavior now pass; see the newest entry. Full E-06 remains open.
+- **Next:** Complete slice 2 native failure/race/keyboard cases and full E-06
+  regressions; record external review separately. Slice 1 is complete; full E-06
+  remains open under master ordering.
 
 ## Entries
+
+### 2026-12-04 — Complete slice 1 native filtered-row validation
+
+Native Excel 16.115.3 shows Filter Mode with row 8 (AAA) hidden and row 9 (BBB)
+visible. Explicit 1904 table binding resolves C7:H9, includes both physical/parsed
+rows and 2026-01-01 dates, and excludes totals row 10. The saved three-check
+Long-only holdings policy reaches Current with two passes and one failure:
+market_value=-400 at physical row 8, total 1/cap 20/one example/no truncation.
+
+Retained the [synthetic input/policy, actual JSON/HTML downloads, CLI output and
+hashes](artifacts/e06-filtered-rows-completion.json). Native JSON/HTML differ only
+at verified_at; CLI report and policy match exactly, with expected exit 1. The
+source file retains its prior byte identity; this does not establish a saved
+live-workbook/source-cell or results-sheet comparison. Sixteen acceptance-tool
+controls, strict MkDocs, 169 local/repository links and anchors, and whitespace
+checks pass. No production code, permissions, registration or trust changed.
+Earlier failed attempts remain historical. Full E-06/regression/CI and external
+review are separate. Next complete slice 2 native failure/race/keyboard cases
+and full E-06 regressions. PR #35 remains the delivery branch.
 
 ### 2026-12-04 — Repair totals fixtures and start native table acceptance
 
