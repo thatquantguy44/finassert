@@ -1,0 +1,41 @@
+{
+  "source_commit": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
+  "content_date": "2026-12-04",
+  "source_sha256": {
+    "examples/monthly-performance/monthly-performance-audit.xlsx": "a084c07e75618e93659a80c3ab74f4fc9fff444e157b0b952f2bc037a781b966",
+    "examples/monthly-performance/policy.yml": "b3d780b2adc1169d71c1125f725803d5599013d4df0e7949e80a3fdad92244b3",
+    "specs/0016/artifacts/e06-filtered-1904-input.xlsx": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469",
+    "specs/0016/artifacts/e06-filtered-1904-policy.yml": "4ea32b1899100b4ed1786d323302273adcefe35dfeb92c6ea7318eb08617eafe",
+    "specs/0016/artifacts/e06-filtered-1904-report.json": "04a1be971b3755fd1b5aab32bd2ad32763b501c315065d5be10ef68c3e66ea87",
+    "specs/0016/artifacts/e06-filtered-1904-report.html": "c9d857c7992a93fa51e695bbe5ad730ae3b488fff392ad77cf93652b91ef473f",
+    "specs/0016/artifacts/ac07-native-passed-report.json": "ebac124e939334b99ec004aaa2f9aecf5a1f8718941fe63347e0e3b270555dc7"
+  },
+  "source_workbooks_unchanged": true,
+  "monthly_before": {
+    "outcome": "failed",
+    "periods": 12,
+    "comparisons": 24,
+    "source_row": "src-2024-06",
+    "workbook_cell": "Audit input!E15",
+    "observed": "0.071520150601",
+    "expected": "0.061520150601",
+    "difference": "0.01",
+    "tolerance": "0.0001"
+  },
+  "monthly_after": {
+    "outcome": "passed",
+    "comparisons": 24,
+    "method": "detached TableSource plus equivalent CLI CSV replay"
+  },
+  "filtered_replay": {
+    "expected_exit_code": 1,
+    "report_equal_to_retained_native": true,
+    "policy_equal_to_retained_native": true
+  },
+  "native_recording": "unavailable: Excel capture timed out; videos are narrated illustrated explainers, not new native screen recordings",
+  "boundaries": [
+    "Full E-06 host acceptance remains pending",
+    "P-06 native monthly performance acceptance remains pending",
+    "Point-in-time and optimization capabilities remain proposed"
+  ]
+}

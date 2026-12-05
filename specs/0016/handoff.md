@@ -50,10 +50,12 @@
   See [completion](artifacts/ac07-native-completion.json). Prior partial evidence
   and entries remain historical; full E-06 and external review stay open.
 - **Native stopping point:** Slice 1 is complete. Slice 2 native policy/date
-  invalidation and keyboard navigation now pass. On-demand monitoring is selected
-  with a fresh 1904 Current result; capture then timed out at Go To before any
-  source edit. Foreground/dismissal help is requested. Restore live monitoring
-  after the pending preflight case. See [progress](artifacts/e06-slice2-native-progress.json).
+  invalidation, keyboard navigation, the on-demand JSON export guard and the
+  formula-error/correction loop pass. Live monitoring is restored.
+  Formula!A1:B3 has two values of 2 and one
+  passing range rule; no workbook save was performed. Capture timed out again
+  at Go To and after the user's foreground recovery and automation reset.
+  Restart recovery is requested. See [follow-up](artifacts/e06-slice2-native-followup.json).
 - **Setup recovery:** Current HTTPS localhost:3002 serves
   `/tmp/finassert-next-slices-excel` using the existing development certificate
   and 1.0.0.1 manifest. The optional reference reader is disabled for acceptance.
@@ -77,12 +79,31 @@
   lint/format, mypy, both Excel smoke modes, shared browser and installed packages.
   Updated tests to enter/leave the focused Settings view. Seed recovery now accepts
   native numbered web-extension parts by content type (14 harness controls).
-- **Next:** Restore native capture, complete on-demand changed-source preflight
-  and the remaining calculation/race/structural/key/output/reopen host cases;
+- **Next:** Restore native capture after restart, complete the on-demand
+  navigation counterpart and remaining calculation/race/structural/key/output/reopen cases;
   record external review separately. Automated regressions pass, but slice 2 and
   full host E-06 remain open under master ordering.
 
 ## Entries
+
+### 2026-12-04 — Retain export-preflight and formula acceptance progress
+
+The [native follow-up](artifacts/e06-slice2-native-followup.json) retains screenshots
+and actual observations: on-demand JSON export catches a changed F8 value and
+disables current actions; a fresh reread passes; live monitoring is restored.
+Native `=NA()` produces a failed invalid-row finding, its row-key navigation
+selects B2, and correction to `=1+1` causes Stale before a fresh passing run.
+Formula-only equal-value, manual/pending, on-demand navigation, concurrency,
+structural/key/missing-series, protected-output and reopen cases remain.
+
+Native Go To timed out again. Foreground/dismissal and an automation reset did
+not restore control; restart recovery is requested. The in-memory source was
+not saved. Failed append/focus/chooser attempts are disclosed, not counted as
+acceptance. All 3,795 runtime tests pass with loopback access after sandbox-only
+server-binding failures; 24 focused controls, Ruff/format and mypy pass. The
+earlier browser/smoke evidence was not rerun. Full E-06, new native recordings,
+P-06 and external review remain open. The user requested committing/pushing the
+completed work; existing engineering priorities are reaffirmed.
 
 ### 2026-12-04 — Start slice 2 native guards and recover regressions
 

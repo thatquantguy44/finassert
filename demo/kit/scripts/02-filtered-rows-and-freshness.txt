@@ -1,0 +1,74 @@
+Understand source scope and freshness
+=====================================
+
+Audience: Analysts, reviewers and support teams
+Format: narrated illustrated explainer. Synthetic data. Samantha synthetic voice.
+Visuals reconstruct verified behavior. This is not new native Excel footage.
+Performance correction evidence uses Python and CLI; native P-06 acceptance remains pending.
+
+00:00:00,000  Filtering does not remove rows from validation
+Show: 01-user-demo, slide 6
+
+A spreadsheet filter changes what you see. In this workflow, validation still includes all physical data rows in the selected table.
+
+This example comes from retained native Excel evidence using a synthetic table and the nineteen-oh-four date system.
+
+The slide reconstructs the report as an editable table, so you can see the exact source rows and values.
+
+00:00:21,000  Filtering does not remove rows from validation
+Show: 01-user-demo, slide 6
+
+Row eight contains the negative market value of minus four hundred, even though the ticker filter hides that row.
+
+Row nine remains visible and contains six hundred. Both rows belong to the validation source.
+
+The totals row contains a deliberately extreme negative value. The table capture excludes that totals row.
+
+The resulting report still has exactly one financial failure, pointing to physical Excel row eight.
+
+00:00:47,000  Keep physical row identity through the workflow
+Show: 02-how-it-works, slide 5
+
+The retained source metadata names the worksheet, the table and the captured address, C seven through H nine.
+
+It also records two physical and two parsed data rows, the chosen date system and the captured snapshot identity.
+
+A business identifier helps explain a finding. Reliable Excel navigation also needs a verified physical location.
+
+00:01:09,000  A current snapshot can still contain a failure
+Show: 01-user-demo, slide 4
+
+Keep financial outcome separate from freshness. Failed means a rule found a violation in the evaluated data.
+
+Current means the source matched at the last successful verification. Those statements can both be true.
+
+The report's severity setting is also separate. A passed rule with error severity does not count as an evaluation error.
+
+00:01:29,000  A source change invalidates the prior live result
+Show: 02-how-it-works, slide 6
+
+When the source or policy changes, the prior live result becomes Stale. Run again to read and evaluate the bound source.
+
+Changing date interpretation clears the prior result, so you must confirm the binding and run again.
+
+A saved report remains evidence of its old snapshot. It cannot establish that a workbook is still current today.
+
+Monitoring and guarded actions help manage freshness, while broader native race and failure acceptance remains unfinished.
+
+00:01:57,000  Compare financial results and effective policy settings
+Show: 02-how-it-works, slide 11
+
+The included command-line replay reads the same synthetic workbook and applies the saved policy.
+
+Its complete financial report and policy match the retained native export exactly.
+
+The expected exit code is one because the negative value is intentional. This failing result is the correct demonstration outcome.
+
+Use this example to explain why visibility, financial outcome and source freshness each need their own evidence.
+
+Recording cues
+---------------
+Hold the source and finding on screen long enough to read the value.
+Show every state transition only after the app visibly reaches it.
+Use retained exports if native capture fails and identify them as historical evidence.
+Never describe an illustration or terminal reconstruction as live native footage.

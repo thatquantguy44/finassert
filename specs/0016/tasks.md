@@ -125,10 +125,17 @@ without skipping its dependencies. Check completion only with recorded evidence.
       browser smoke pass. The obsolete installed smoke sheet inventory is fixed;
       isolated distribution verification passes. Initial setup failures and
       recoveries are retained in [slice 2 progress](artifacts/e06-slice2-native-progress.json).
-    - [ ] Finish on-demand changed-source preflight, calculation, mid-read/race,
+    - [x] Native on-demand JSON export preflight rejects a changed source,
+      disables current-result actions and requires a rerun; live monitoring is
+      restored. Native `=NA()` fails with a retained invalid-row finding,
+      navigation selects B2, and correction to `=1+1` makes the result Stale
+      before a fresh passing run. See [follow-up evidence](artifacts/e06-slice2-native-followup.json).
+    - [ ] Finish the on-demand navigation counterpart, manual/pending and
+      formula-only calculation cases, mid-read/race,
       structural/key/missing-series, protected/read-only output and pane-reopen
-      native cases. Capture is currently blocked at Go To; user assistance is
-      requested. Automated passes do not complete these host observations.
+      native cases. Capture again timed out at Go To and after the user's
+      foreground recovery and automation reset. Restart recovery is requested.
+      Automated passes do not complete these host observations.
 
 ## Acceptance ledger
 

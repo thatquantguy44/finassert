@@ -30,6 +30,13 @@ Spec 0019 now supplies the comprehensive [user guide](user-guide.md), a reviewed
 download API in the existing Excel server. Its pane link and HTTPS downloads are
 verified; this delivery leaves the E-06 host-acceptance gate and priority unchanged.
 
+Analyst/prospect demo media is tracked under `demo/kit/`,
+with a local `output/finassert-demo-kit-2026-12-04.zip`: four 2–4 minute
+captioned explainers, editable user/technical decks and synthetic practice files.
+These illustrated videos use retained native evidence and actual Python/CLI
+replays. They add no native acceptance or release capability claim. The local
+media handoff is `demo/handoff.md`; the engineering order below is unchanged.
+
 The seven-priority delivery now provides corrected workbook input, shared
 adapter contracts, bounded diagnostics, verified cash/NAV parity, Excel report
 output, typed quantities/direct FX, and retained scalar performance evidence.
@@ -56,7 +63,12 @@ Next engineering work:
    filtered 1904 JSON/HTML and exact CLI report/policy equality. Next are slice 2's
    remaining native failure/race cases. Policy/date invalidation and keyboard
    selection now pass; automated runtime/browser/smoke/package regressions pass.
-   Native capture is blocked at Go To before on-demand changed-source preflight.
+   Native capture initially blocked Go To. The later follow-up verifies
+   on-demand JSON export mismatch rejection
+   and formula-error/navigation/correction/Stale/reread/pass. Live monitoring is
+   restored. On-demand navigation, manual/pending and formula-only calculation,
+   race/structural/key/output/reopen cases remain; native control still times out
+   after foregrounding and automation reset, so restart recovery is requested.
    Range mode requires stable ExcelApi 1.13; table mode keeps the 1.7 floor.
 2. Continue the first [0020 performance and backtest integrity](handoff.md#next-up)
    milestone. P-02 fixtures are complete; P-03 AC-01/AC-02 and P-04 rule,
@@ -65,6 +77,9 @@ Next engineering work:
    mapping, seeded correction and matching Python/CLI replay. Next verify native
    Excel correction/navigation, exports and CLI parity in P-06. Point-in-time
    checks and optimization remain proposed follow-on milestones.
+   A disposable native fixture now preserves original source/formula/cache parts
+   and supplies a matching saved policy and explicit pane seed; six controls pass.
+   Preparation does not complete native P-06 acceptance.
 3. Implement paired forecast accuracy under specification 0012 U-08, with explicit
    matching/vintage/cutoff, zero-actual and limit-combination contracts.
 4. Implement debt principal and issuance proceeds under 0012 U-09; finalize the

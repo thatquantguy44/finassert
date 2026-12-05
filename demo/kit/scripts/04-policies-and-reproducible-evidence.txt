@@ -1,0 +1,79 @@
+How policies and evidence work
+==============================
+
+Audience: Developers, technical evaluators and reviewers
+Format: narrated illustrated explainer. Synthetic data. Samantha synthetic voice.
+Visuals reconstruct verified behavior. This is not new native Excel footage.
+Performance correction evidence uses Python and CLI; native P-06 acceptance remains pending.
+
+00:00:00,000  How finassert checks the data
+Show: 02-how-it-works, slide 1
+
+finassert evaluates financial assumptions as explicit, composable rules.
+
+This explanation follows the data from an input interface to a Python result, then shows the evidence a reviewer can replay.
+
+The examples are synthetic and use the same product contracts as the accompanying user demo.
+
+00:00:18,500  One Python engine evaluates the declared rules
+Show: 02-how-it-works, slide 2
+
+The interface captures or loads a source and supplies the policy settings. The Python engine evaluates the financial rules.
+
+Excel presents a bound live snapshot. The command line reads a saved file. Both can expose the same financial findings.
+
+The checker preserves the source. It reports what failed so the analyst can decide how to correct the input.
+
+00:00:40,500  A policy makes the assumptions reviewable
+Show: 02-how-it-works, slide 3
+
+A versioned policy records its rule factories, column mappings and configured parameters.
+
+A tolerance has units and a mathematical meaning. Review it alongside the input units and the policy assumptions.
+
+Configured parameters show explicit intent. Effective parameters also include normalized values and catalog defaults.
+
+The policy digest identifies the configured policy definition. The source snapshot has its own identity.
+
+00:01:08,500  Outcome and severity answer different questions
+Show: 02-how-it-works, slide 4
+
+Passed means an evaluated condition satisfied its rule. Failed means the evaluated condition violated it.
+
+Error means evaluation did not complete successfully. Skipped means the rule did not run for that input.
+
+Severity is separate from outcome. Interpret the blocking status and the outcome rather than treating every error-severity result as an evaluation error.
+
+00:01:31,000  Keep physical row identity through the workflow
+Show: 02-how-it-works, slide 5
+
+Retain the source identity and row observations so a reviewer can find the data behind a result.
+
+Diagnostics keep complete issue counts while limiting the number of examples. A capped example list can therefore be shorter than the total count.
+
+Check the diagnostic count, limit and truncation indicator together. In the filtered-row example, one violation fits under the limit of twenty.
+
+00:01:54,500  Compare financial results and effective policy settings
+Show: 02-how-it-works, slide 11
+
+For the filtered workbook, the kit reruns the saved policy through the command line and asserts equality of the complete report and policy objects.
+
+The input locator and capture times still describe their own interfaces, so whole-artifact byte equality is not the comparison.
+
+The retained replay transcript, JSON reports and verification record let another person inspect what actually ran.
+
+00:02:18,500  Keep proposed assurance work out of current demos
+Show: 02-how-it-works, slide 12
+
+Keep evidence specific to the demonstrated workflow. Automated interface tests do not establish acceptance of every native Excel host.
+
+The current performance example supports the workbook and Python or command-line audit. Its complete native workflow still needs acceptance.
+
+When extending the product, define the financial convention first, then add independent fixtures and evidence that match the claim.
+
+Recording cues
+---------------
+Hold the source and finding on screen long enough to read the value.
+Show every state transition only after the app visibly reaches it.
+Use retained exports if native capture fails and identify them as historical evidence.
+Never describe an illustration or terminal reconstruction as live native footage.

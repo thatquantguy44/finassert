@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:05,000
+A reported return can look plausible while disagreeing with its monthly inputs.
+
+2
+00:00:05,000 --> 00:00:13,000
+This synthetic example audits twelve months for one strategy and one benchmark, using the implemented Python and command-line workflow.
+
+3
+00:00:13,000 --> 00:00:18,500
+Native Excel acceptance for this particular monthly-performance example remains pending.
+
+4
+00:00:18,500 --> 00:00:25,500
+The policy declares the calendar window, the strategy, the benchmark, the shared currency and the return units.
+
+5
+00:00:25,500 --> 00:00:32,500
+It also states valuation conventions and fee treatment. These assumptions tell a reviewer what the comparison means.
+
+6
+00:00:32,500 --> 00:00:40,500
+Before calculating, the checker looks for missing, duplicate, unexpected or invalid monthly periods and blank returns.
+
+7
+00:00:40,500 --> 00:00:45,500
+A blocked window does not produce a partial full-window summary that could look complete.
+
+8
+00:00:45,500 --> 00:00:52,500
+The reference calculation orders valid periods chronologically, even though the example's source rows arrive out of order.
+
+9
+00:00:52,500 --> 00:00:59,500
+It compounds supplied periodic returns by multiplying one plus each monthly return, then subtracting one.
+
+10
+00:00:59,500 --> 00:01:09,500
+The synthetic strategy earns one percent per month. After six months, one point zero one to the sixth power gives the expected June cumulative return.
+
+11
+00:01:09,500 --> 00:01:17,500
+The reference uses periodic inputs independently. An incorrect reported June value never becomes the starting value for July.
+
+12
+00:01:17,500 --> 00:01:25,500
+The reported June strategy cumulative return is about seven point one five percent. The slide preserves its exact fraction value.
+
+13
+00:01:25,500 --> 00:01:33,000
+The independently expected return is about six point one five percent, calculated from the supplied monthly inputs.
+
+14
+00:01:33,000 --> 00:01:39,000
+Their difference is zero point zero one in fraction units, equal to one percentage point.
+
+15
+00:01:39,000 --> 00:01:48,000
+That exceeds the declared absolute tolerance of zero point zero zero zero one. The finding identifies source row June and workbook cell E fifteen.
+
+16
+00:01:48,000 --> 00:01:56,500
+The first actual command-line run finds one issue across twenty-four comparisons, covering both reported cumulative series for twelve months.
+
+17
+00:01:56,500 --> 00:02:02,500
+For the retained correction replay, we change June's reported value on a detached copy of the data.
+
+18
+00:02:02,500 --> 00:02:11,000
+The same policy then passes all twenty-four comparisons. A corrected CSV is included so you can repeat that command-line result.
+
+19
+00:02:11,000 --> 00:02:20,500
+The original source workbook remains unchanged. For a workbook demonstration, make the correction in a disposable copy of Audit input, cell E fifteen.
+
+20
+00:02:20,500 --> 00:02:29,000
+This example checks the reporting math of supplied periodic returns. It does not reconstruct returns from cash flows or NAV movements.
+
+21
+00:02:29,000 --> 00:02:36,000
+A reconciled return also cannot establish whether a backtest used information available at the time of each decision.
+
+22
+00:02:36,000 --> 00:02:42,000
+Historical input timing and portfolio optimization assurance remain proposed follow-on work.
+
+23
+00:02:42,000 --> 00:02:49,000
+Use the practice workbook, policy and retained reports to explain exactly what this current audit proves.

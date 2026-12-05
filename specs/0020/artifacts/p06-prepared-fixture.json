@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_ONLY_NOT_NATIVE_ACCEPTANCE",
+  "source_sha256": "a084c07e75618e93659a80c3ab74f4fc9fff444e157b0b952f2bc037a781b966",
+  "policy_sha256": "b3d780b2adc1169d71c1125f725803d5599013d4df0e7949e80a3fdad92244b3",
+  "policy_digest": "sha256:cda5e28da9d624ce42a1017bd17418d43777447f2255a5d7eaf46cd98dc3504a",
+  "output_sha256": "e51f1dbeb4f2de804d46d3fdc70ab8f6ed9c4eff9eebd6ae995d9600fddb025c",
+  "preserved_source_parts": "All original worksheet, table, shared-string, style and formula/cache parts are byte-identical",
+  "added_policy_sheet": "finassert policy",
+  "sideload_seed_sha256": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469",
+  "pane_parts_sha256": {
+    "xl/webextensions/taskpanes.xml": "44302d75f980d0432347e192a0f19782e5bfbb8709d5b3ec84a0c7c8d3a9e8ec",
+    "xl/webextensions/webextension1.xml": "bc3e3e8125bada84425c92b302a8aecd4697810b3f4ffc14185fc8a6c421766e",
+    "xl/webextensions/_rels/taskpanes.xml.rels": "c2d95a9c9ac08613ee7ca29c3dd011b148435586f7b86d43312c57805ffa8706"
+  },
+  "source": "'Audit input'!A5:K17",
+  "seeded_correction": "E15: 0.071520150601 to 0.061520150601",
+  "output_reference": "p06-prepared-input.xlsx"
+}

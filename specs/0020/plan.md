@@ -68,3 +68,29 @@ for the cross-spec contracts.
   with the existing [acceptance runbook](../0016/acceptance.md). Record the host,
   source scope, actual report outputs, and parity comparison. Run the strict
   docs build and package checks in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+### Disposable P-06 setup
+
+The [preparation helper](artifacts/prepare_p06_fixture.py) adds the matching
+legacy policy sheet to a disposable copy without rewriting the worked workbook's
+original worksheets, tables, styles, shared strings or formula caches. An
+explicit sideload seed can supply its existing task-pane parts. The tool never
+registers an add-in or establishes native acceptance. It refuses to overwrite
+its inputs, an existing output or conflicting policy/pane parts.
+
+```bash
+PYTHONPATH=src .venv/bin/python specs/0020/artifacts/prepare_p06_fixture.py \
+  /tmp/finassert-p06-native.xlsx \
+  --source examples/monthly-performance/monthly-performance-audit.xlsx \
+  --policy examples/monthly-performance/policy.yml \
+  --sideload-seed specs/0016/artifacts/e06-filtered-1904-input.xlsx
+```
+
+Open that disposable file in native Excel, choose 1900, bind
+`MonthlyPerformanceAuditInput` (`'Audit input'!A5:K17`), refresh saved policies
+and load `finassert policy`. The seeded discrepancy is `Audit input!E15`.
+Native opening, navigation, correction, actual exports, CLI parity and source
+integrity must still be observed and retained. Six setup controls verify
+byte-preserved source parts, policy round-trip, the same one-issue/24-comparison
+audit, pane preservation and overwrite/collision guards. Run them with
+`PYTHONPATH=src .venv/bin/python -m pytest -q tests/unit/test_performance_acceptance_tools.py`.

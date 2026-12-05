@@ -23,11 +23,11 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Started slice 2 with native policy/date invalidation and keyboard navigation, completed the automated regression/smoke matrix, and corrected the obsolete installed XLSX smoke sheet inventory.
+- **Last worked on:** Added the tracked analyst demo kit, retained native export-preflight/formula progress, and prepared a source-preserving P-06 workbook with saved policy.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
-- **Next pickup:** Restore native Excel capture and resume on-demand changed-source preflight, then the remaining calculation/race/structural/output/reopen cases; record external review separately.
-- **Verification:** After disclosed setup recovery, 3,789 runtime and 111 bundled browser tests pass; 56 release/XLSX tests, Ruff/format, mypy (67 source files), bundled and CDN-page/local-runtime Excel smokes, 50,000-row stand-in, shared browser smoke and isolated distribution verification pass. Native policy/date and keyboard cases pass. Strict MkDocs, 181 local/repository links and anchors, and whitespace checks pass. No complete slice 2, full host acceptance or CI claim.
-- **Stopping point:** Slice 2 is partial: policy/date invalidation, keyboard navigation and automated regressions are verified. Native capture repeatedly timed out during Go To before the on-demand source edit; foreground/dismissal help is pending. Remaining host cases and external review stay open.
+- **Next pickup:** Recover native Excel control after restart, finish the remaining E-06 navigation/calculation/race/structure/output/reopen cases, then P-06 native correction and export parity; record external review separately.
+- **Verification:** All 3,795 runtime tests pass with loopback access after sandbox server-binding failures; 24 focused acceptance/example controls, Ruff/format and mypy (67 files) pass. Native changed-source JSON export preflight and formula-error/navigation/correction/rerun pass. The 62 demo payload checksums, prior media/deck validation, strict docs/links and whitespace pass. No new browser, smoke, full host, live-footage or CI claim.
+- **Stopping point:** Completed deliverables are retained under demo/kit and spec artifacts. Native control still times out after foregrounding and automation reset; restart recovery, full E-06/P-06 and native recordings remain pending.
 - **Branch:** `work/excel-treasury-spec0020-next-slices`, from `origin/main` at `3dfd417` (PR #34 merged).
 - **Main baseline commits:** `3dfd417` merged EGM contributor guidance in PR #34; `4a2dbcc` merged the P-05 workbook in PR #33. `f34b310` merged the P-03/P-04 audit in PR #32.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
@@ -53,12 +53,26 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   trust change was made. The old temporary build paths below are historical.
 - **Slice 1 completion:** Corrected table totals open cleanly. Native 1900 hidden-row and 1904 filtered-row runs include all physical data rows and exclude totals. The filtered-out negative row remains the sole row-8 failure. Actual JSON/HTML and CLI report/policy equality are retained in [completion evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-filtered-rows-completion.json).
 - **Slice 2 progress:** Native policy/date invalidation and keyboard Enter
-  navigation reverify and select F8/-400. Automated runtime/browser/smoke/package
-  checks pass after recorded setup recovery. Native on-demand preflight and the
-  other host cases remain pending in [progress evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-slice2-native-progress.json).
-- **Native stopping state:** On-demand monitoring was selected and a fresh 1904
-  Current result observed. Go To may remain open after capture timeouts; no source
-  edit followed. Restore live monitoring after the pending preflight case.
+  navigation are verified. The [follow-up](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-slice2-native-followup.json)
+  adds on-demand JSON export mismatch rejection and the formula-error/B2
+  navigation/correction/Stale/reread/pass loop. Remaining native cases and
+  external review stay open; earlier automated browser/smoke results are historical.
+- **Native stopping state:** Live monitoring was restored. Formula!A1:B3 has
+  two visible values of 2 and one passing range rule; Holdings F8 is 400 in
+  memory. No workbook save was performed. Go To may be open; native control
+  still times out after the user's foreground recovery and an automation reset.
+  Saving needed work and restarting Excel was requested; recovery is unobserved.
+- **Demo media:** The user selected analysts/prospective users and short clips
+  only. Tracked `demo/kit/START-HERE.html` indexes four captioned MP4s
+  (2:29, 2:23, 2:49, 2:43.5), a 10-slide user deck, a 12-slide explanation deck,
+  scripts, practice inputs and retained evidence. The portable archive is
+  `output/finassert-demo-kit-2026-12-04.zip`. The requested commit/push includes
+  the 63 kit files; the duplicate ZIP and private build intermediates stay
+  ignored. See `demo/handoff.md`; no release bundle or live footage is implied.
+- **P-06 setup:** A retained prepared workbook and helper add the matching
+  saved policy and explicit sideload pane while preserving original source,
+  formula and cache parts. Six controls pass; native opening/correction/export
+  parity remain pending. See the [setup plan](https://github.com/thatquantguy44/finassert/blob/main/specs/0020/plan.md#disposable-p-06-setup).
 - **Prior verification baseline:** The earlier full suite passed 3,785 tests; 111 Excel
   browser-job tests are skipped because that bundled job was not run. The prior
   guide delivery rerun passed 3,742 runtime and all 111 Python Playwright tests.
@@ -76,7 +90,9 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 1. E-06 — Full Mac acceptance and regressions.
    Slice 1 is complete. Slice 2 native policy/date invalidation and keyboard
    navigation now pass, along with the full automated regression/smoke matrix.
-   Restore native capture and finish on-demand preflight, calculation, concurrent
+   On-demand JSON export preflight and the formula-error/correction loop now pass.
+   Recover native capture and finish on-demand navigation, manual/pending and
+   formula-only calculation, concurrent
    edits, structural/key/missing-series, protected output and pane-reopen cases.
    Record external review separately; full host acceptance remains open.
 2. Performance and backtest integrity — 0020.
@@ -107,8 +123,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "b0f191286a94f7b55534179c5fce39e644b527c0",
+  "prior_head": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
   "recent_commits": [
+    {
+      "commit": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
+      "subject": "test(excel): record native guards and recover regression checks"
+    },
     {
       "commit": "b0f191286a94f7b55534179c5fce39e644b527c0",
       "subject": "test(excel): complete native filtered-row acceptance slice"
@@ -124,27 +144,95 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
       "subject": "Merge pull request #33 from thatquantguy44/spec/0020-p05-workbook-p06-excel-parity"
-    },
-    {
-      "commit": "f34b310d01ccb74ac98909c2e41bc1609e6a5ded",
-      "subject": "Merge pull request #32 from thatquantguy44/spec/0020-quant-model-assurance"
     }
   ],
   "changed_paths": [
+    "demo/README.md",
+    "demo/handoff.md",
+    "demo/kit/README.txt",
+    "demo/kit/SHA256SUMS.txt",
+    "demo/kit/START-HERE.html",
+    "demo/kit/decks/01-user-demo.pptx",
+    "demo/kit/decks/02-how-it-works.pptx",
+    "demo/kit/evidence/ac07-native-passed-report.json",
+    "demo/kit/evidence/actual-replay.txt",
+    "demo/kit/evidence/e06-filtered-1904-report.html",
+    "demo/kit/evidence/e06-filtered-1904-report.json",
+    "demo/kit/evidence/filtered-cli.json",
+    "demo/kit/evidence/media-verification.json",
+    "demo/kit/evidence/monthly-after.json",
+    "demo/kit/evidence/monthly-before.json",
+    "demo/kit/evidence/verification.json",
+    "demo/kit/practice/e06-filtered-1904-input.xlsx",
+    "demo/kit/practice/e06-filtered-1904-policy.yml",
+    "demo/kit/practice/monthly-performance-audit.xlsx",
+    "demo/kit/practice/monthly-performance-corrected.csv",
+    "demo/kit/practice/monthly-performance-policy.yml",
+    "demo/kit/previews/01-user-demo/01-cover.png",
+    "demo/kit/previews/01-user-demo/02-problem.png",
+    "demo/kit/previews/01-user-demo/03-bind.png",
+    "demo/kit/previews/01-user-demo/04-finding.png",
+    "demo/kit/previews/01-user-demo/05-correct.png",
+    "demo/kit/previews/01-user-demo/06-filtered.png",
+    "demo/kit/previews/01-user-demo/07-evidence.png",
+    "demo/kit/previews/01-user-demo/08-performance.png",
+    "demo/kit/previews/01-user-demo/09-boundaries.png",
+    "demo/kit/previews/01-user-demo/10-pilot.png",
+    "demo/kit/previews/02-how-it-works/01-cover.png",
+    "demo/kit/previews/02-how-it-works/02-architecture.png",
+    "demo/kit/previews/02-how-it-works/03-policy.png",
+    "demo/kit/previews/02-how-it-works/04-outcomes.png",
+    "demo/kit/previews/02-how-it-works/05-identity.png",
+    "demo/kit/previews/02-how-it-works/06-freshness.png",
+    "demo/kit/previews/02-how-it-works/07-calculation.png",
+    "demo/kit/previews/02-how-it-works/08-coverage.png",
+    "demo/kit/previews/02-how-it-works/09-tieout.png",
+    "demo/kit/previews/02-how-it-works/10-replay.png",
+    "demo/kit/previews/02-how-it-works/11-parity.png",
+    "demo/kit/previews/02-how-it-works/12-support.png",
+    "demo/kit/scripts/01-holdings-correction-chapters.json",
+    "demo/kit/scripts/01-holdings-correction.txt",
+    "demo/kit/scripts/02-filtered-rows-and-freshness-chapters.json",
+    "demo/kit/scripts/02-filtered-rows-and-freshness.txt",
+    "demo/kit/scripts/03-monthly-performance-audit-chapters.json",
+    "demo/kit/scripts/03-monthly-performance-audit.txt",
+    "demo/kit/scripts/04-policies-and-reproducible-evidence-chapters.json",
+    "demo/kit/scripts/04-policies-and-reproducible-evidence.txt",
+    "demo/kit/scripts/RECORDING-RUNBOOK.txt",
+    "demo/kit/scripts/index.json",
+    "demo/kit/videos/01-holdings-correction.mp4",
+    "demo/kit/videos/01-holdings-correction.srt",
+    "demo/kit/videos/01-holdings-correction.vtt",
+    "demo/kit/videos/02-filtered-rows-and-freshness.mp4",
+    "demo/kit/videos/02-filtered-rows-and-freshness.srt",
+    "demo/kit/videos/02-filtered-rows-and-freshness.vtt",
+    "demo/kit/videos/03-monthly-performance-audit.mp4",
+    "demo/kit/videos/03-monthly-performance-audit.srt",
+    "demo/kit/videos/03-monthly-performance-audit.vtt",
+    "demo/kit/videos/04-policies-and-reproducible-evidence.mp4",
+    "demo/kit/videos/04-policies-and-reproducible-evidence.srt",
+    "demo/kit/videos/04-policies-and-reproducible-evidence.vtt",
     "docs/handoff.md",
     "docs/roadmap.md",
-    "scripts/verify_dist.py",
-    "specs/0015/handoff.md",
-    "specs/0015/tasks.md",
     "specs/0016/acceptance.md",
-    "specs/0016/artifacts/README.md",
-    "specs/0016/artifacts/e06-slice2-native-progress.json",
+    "specs/0016/artifacts/e06-formula-corrected-passed.png",
+    "specs/0016/artifacts/e06-formula-edit-stale.png",
+    "specs/0016/artifacts/e06-formula-error-failed.png",
+    "specs/0016/artifacts/e06-on-demand-export-blocked.png",
+    "specs/0016/artifacts/e06-slice2-native-followup.json",
     "specs/0016/handoff.md",
-    "specs/0016/roadmap.md",
-    "specs/0016/tasks.md"
+    "specs/0016/tasks.md",
+    "specs/0020/artifacts/p06-prepared-fixture.json",
+    "specs/0020/artifacts/p06-prepared-input.xlsx",
+    "specs/0020/artifacts/prepare_p06_fixture.py",
+    "specs/0020/handoff.md",
+    "specs/0020/plan.md",
+    "specs/0020/roadmap.md",
+    "specs/0020/tasks.md",
+    "tests/unit/test_performance_acceptance_tools.py"
   ],
-  "project_sha256": "746c54f521c4c6d9a6cf3a66205da263c8e48e871ec85b8a4f48e5d29eaa5064",
-  "reviewed_sections_sha256": "e92366cb3853d7acd1f4dd9ce5baafa9aa09ecc70915aecb8687d18242ed9b17"
+  "project_sha256": "b30a8a3e5b56dd51cea21775b0fd18a81a23ee9ffe5b10e78e72961b9e3b4a71",
+  "reviewed_sections_sha256": "f2336a60057e2ae9af3924db2789790f5a2f2680c141a1811afc2c49688cc397"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -163,6 +251,26 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-04 — Commit demo delivery and additional native acceptance evidence
+
+- **Worked on:** Added the tracked analyst demo kit, retained native export-preflight/formula progress, and prepared a source-preserving P-06 workbook with saved policy.
+- **Stopping point:** Completed deliverables are retained under demo/kit and spec artifacts. Native control still times out after foregrounding and automation reset; restart recovery, full E-06/P-06 and native recordings remain pending.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Recover native Excel control after restart, finish the remaining E-06 navigation/calculation/race/structure/output/reopen cases, then P-06 native correction and export parity; record external review separately.
+- **Verification:** All 3,795 runtime tests pass with loopback access after sandbox server-binding failures; 24 focused acceptance/example controls, Ruff/format and mypy (67 files) pass. Native changed-source JSON export preflight and formula-error/navigation/correction/rerun pass. The 62 demo payload checksums, prior media/deck validation, strict docs/links and whitespace pass. No new browser, smoke, full host, live-footage or CI claim.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, PR [#35](https://github.com/thatquantguy44/finassert/pull/35). The user requested committing and pushing all work; the checkpoint records completed work and explicit unfinished gates.
+- **Decisions / blockers:** Promoted the finished 63-file media kit to tracked `demo/kit/`; private build intermediates and duplicate ZIP remain local. Retained four native screenshots and actual observations without promoting full E-06. The P-06 helper preserves worksheet/table/style/shared-string/formula/cache parts and supplies a matching legacy policy for the interrupted file chooser. Native control failed again after user foregrounding and automation reset; no restart recovery, new recording or native P-06 result is inferred. Existing six-slice engineering order is reaffirmed.
+
+### 2026-12-04 — Create analyst demo videos and explanation decks
+
+- **Worked on:** Created an analyst/prospect demo kit with four short captioned explainers, two editable PowerPoint decks, synthetic practice files and recording scripts.
+- **Stopping point:** The local demo kit and 63-file ZIP are ready under ignored output/. Videos are illustrated explainers using retained native and actual Python/CLI evidence. Slice 2 and native P-06 acceptance remain open; native capture still times out.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Restore native Excel capture and resume on-demand changed-source preflight, then the remaining calculation/race/structural/output/reopen cases; record external review separately.
+- **Verification:** Actual monthly Python/CLI failing and corrected replays pass their expected assertions; filtered CLI report/policy exactly match retained native evidence; source hashes are unchanged. All 22 slides were rendered/reviewed and saved notes inspected. Four 1280x720 MP4s decode with narration, captions and lengths of 2:23–2:49; 17 index asset links and ZIP integrity pass. Strict MkDocs and whitespace checks pass. Browser preview is unavailable; no new native footage, full host acceptance or CI claim.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, PR [#35](https://github.com/thatquantguy44/finassert/pull/35); media sources cite committed baseline `2baffd1`. This media session does not claim a new commit or push.
+- **Decisions / blockers:** User chose analysts/prospective users and only 2–4 minute clips. Subjects are holdings correction, filtered rows/freshness, monthly performance, and policies/evidence. Spaces presentation authoring and browser providers are unavailable, so decks are local editable PPTX. Native Excel capture timed out; illustrated videos and runbooks explicitly distinguish historical native evidence from actual Python/CLI replay. Full host/native performance acceptance and proposed point-in-time/optimization work remain labeled. Existing six-slice ordering and highest priority are reaffirmed.
 
 ### 2026-12-04 — Start slice 2 native guards and recover regressions
 

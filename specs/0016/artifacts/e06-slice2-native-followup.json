@@ -1,0 +1,111 @@
+{
+  "recorded_date": "2026-12-04",
+  "status": "PARTIAL_NATIVE_PROGRESS",
+  "repository_start_commit": "2baffd1c892d425893c2a2ef5290aca04943f2ea",
+  "branch": "work/excel-treasury-spec0020-next-slices",
+  "host_reference": "Same Excel 16.115.3 / 16.115.26112915 and bundled build as e06-slice2-native-progress.json; build hash rechecked",
+  "taskpane_sha256": "05f16e2a0ed78fab2e4c8899998faf6807448094a4c4b9041a608910ed64700b",
+  "input_reference": "e06-filtered-1904-input.xlsx",
+  "input_sha256": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469",
+  "native_cases": [
+    {
+      "case": "on_demand_export_preflight",
+      "status": "PASS",
+      "observed_at": "2026-12-05T03:00:31.610Z",
+      "observation": "With live alerts off, the old Current snapshot remained visible after F8 was corrected to numeric 400. JSON export rechecked the source, rejected the changed capture, displayed Historical/Blocked and disabled JSON/HTML/results export and diagnostic navigation.",
+      "message": "The bound source changed since this result. Rerun before exporting.",
+      "screenshot": "e06-on-demand-export-blocked.png",
+      "boundary": "No download was created. The on-demand navigation counterpart was not completed."
+    },
+    {
+      "case": "on_demand_reread_and_restore_live_monitoring",
+      "status": "PASS",
+      "verified_at": "2026-12-05T03:00:58.098Z",
+      "observation": "A fresh run read F8=400 and passed all three holdings checks. Live workbook events were then selected; the settings change invalidated the result and the live-alerts-off wording disappeared.",
+      "monitoring_restored_at": "2026-12-05T03:02:35.666Z"
+    },
+    {
+      "case": "native_formula_error",
+      "status": "PASS",
+      "source": "Formula!A1:B3",
+      "policy": {
+        "name": "Native range acceptance",
+        "rule": "in_range",
+        "column": "value",
+        "minimum": "0",
+        "row_key": "id",
+        "null_policy": "fail",
+        "max_violations": 20
+      },
+      "verified_at": "2026-12-05T03:07:12.686Z",
+      "observation": "Actual B2 formula =NA() yielded a Current financial failure with one invalid row named error, zero range violations, cap 20 and no truncation. It was not silently converted into a passing value.",
+      "screenshot": "e06-formula-error-failed.png"
+    },
+    {
+      "case": "formula_error_navigation",
+      "status": "PASS",
+      "verified_at": "2026-12-05T03:07:34.392Z",
+      "observation": "The retained row-key finding reverified the source and selected B2, with =NA() visible in the native formula bar and status saying source data was not changed."
+    },
+    {
+      "case": "formula_correction_and_rerun",
+      "status": "PASS",
+      "observation": "Control+U entered native cell Edit mode. Replacing =NA() with =1+1 produced Stale, Historical and disabled current report/navigation actions. A fresh run passed the one range rule; the worksheet visibly contained 2 in both data rows.",
+      "stale_observed_at": "2026-12-05T03:09:33.731Z",
+      "verified_at": "2026-12-05T03:09:35.617Z",
+      "screenshots": [
+        "e06-formula-edit-stale.png",
+        "e06-formula-corrected-passed.png"
+      ],
+      "boundary": "This tests the specific automatic formula correction loop. Pending/manual calculation and an equal-value formula-only change remain unexecuted."
+    }
+  ],
+  "interruptions": [
+    "The first formula-bar replacement appended text, producing -400400. A subsequent explicit selection/clear/paste was visibly verified as numeric 400 before the successful export-preflight case.",
+    "A later attempt to restore the negative source did not take effect; the resulting passing run had no row-8 navigation button. No on-demand navigation acceptance is claimed.",
+    "The native Upload button remained disabled for selected JSON and YAML policy files. The formula policy was instead configured through the product's visible rule controls.",
+    "An unconditional Return after choosing a rule option removed the rule during redraw. The check was recreated, options applied without extra activation, and the complete final form/result verified.",
+    "Coordinate clicks, window Raise and text selection returned noWindowsAvailable or capture errors. Control+U plus explicit character selection successfully edited the known formula.",
+    "Go To timed out before the equal-value formula case. The user foregrounded Excel and dismissed dialogs; reconnection and automation reset still timed out. Saving needed work and restarting Excel was requested; no restart recovery is inferred."
+  ],
+  "last_verified_native_state": "Live monitoring restored. Formula!A1:B3 is bound with explicit 1904 interpretation and one in_range rule using id as row key. B2 and B3 visibly evaluate to 2. The last Current run passed at 2026-12-05T03:09:35.617Z. Holdings F8 is 400 in memory. No source workbook save was performed; Go To may be open after the interrupted follow-up.",
+  "remaining_native_cases": [
+    "On-demand changed-source navigation preflight",
+    "Manual/pending calculation and equal-value formula-only identity",
+    "Concurrent edit / obsolete candidate rejection",
+    "Sort/resize/delete and stale-target rejection",
+    "Duplicate/missing row keys and missing treasury series",
+    "Protected/read-only output and reopen/rebind lifecycle",
+    "P-06 native performance correction and export/CLI parity",
+    "New native demo video footage"
+  ],
+  "automated_verification": {
+    "focused_acceptance_and_example_tests": 24,
+    "new_p06_preparation_controls": 6,
+    "full_runtime_initial": "3777 passed, 2 failed and 16 setup errors; loopback server binding was denied by the sandbox",
+    "full_runtime_final": {
+      "passed": 3795,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 58.36
+    },
+    "quality": "Ruff check and format pass; mypy passes for 67 source files",
+    "browser_and_smokes": "Not rerun in this follow-up; earlier 111-browser and runtime smoke evidence remains historical",
+    "p06_fixture": "Prepared only; original worksheet/table/style/shared-string/formula/cache parts are byte-identical; optional explicitly supplied pane and legacy policy are preserved. No native opening inferred."
+  },
+  "not_claimed": [
+    "Full slice 2 or E-06",
+    "P-06 completion",
+    "External review",
+    "New native exports",
+    "Saved live-workbook integrity",
+    "New screen-recorded demos",
+    "New browser or CI results"
+  ],
+  "screenshots_sha256": {
+    "e06-on-demand-export-blocked.png": "c97d30cf3affa112dd5881dc9288a08032952ca32d9ee078780890a40b5d6396",
+    "e06-formula-error-failed.png": "912422c702f27b0f663e988cc7a5edca01a36adcb4cd53aa173cdc5a134357b9",
+    "e06-formula-edit-stale.png": "25e9965ac96d7a2bc8ffa5769a5b4be0071961366ed1bf5fc4f971b8dcd00771",
+    "e06-formula-corrected-passed.png": "7ebf5423b7f6b396c38e6e36f9836ed60e751a773be7c25f84bddaa94f92c157"
+  }
+}

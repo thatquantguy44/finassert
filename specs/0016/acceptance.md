@@ -53,9 +53,9 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 | Rerun | New source read; corrected input passes the intended policy | PASS: 1900 source reread displayed 400 and both dates 2026-01-01; Current with three passes. |
 | Policy/date edit | Prior result stale even when source values are unchanged | PASS: policy-name edit makes the result Stale/Historical and disables exports/navigation. Date interpretation change clears the old result/actions and rereads a Ready preview. Correct policy/1904 interpretation restored and rerun. See [slice 2 progress](artifacts/e06-slice2-native-progress.json). |
 | 1900 and 1904 | Same intended date, explicit interpretation in evidence | PASS: both native epochs show 2026-01-01; 1904 full small loop and export/CLI parity retained in the demo record. |
-| Formula/calc state | Recalculation invalidates; pending/manual mode handled explicitly | Automatic/Done observed; formula/recalc/manual/pending cases pending. |
+| Formula/calc state | Recalculation invalidates; pending/manual mode handled explicitly | PARTIAL: native `=NA()` produces a failed invalid-row finding and B2 navigation; correction to `=1+1` makes the result Stale and reread passes. Manual/pending and equal-value formula-only cases remain. See [follow-up](artifacts/e06-slice2-native-followup.json). |
 | Mid-read edit | No mixed/obsolete candidate becomes Current | pending |
-| Delayed event | Export/navigation preflight detects changed source | pending |
+| Delayed event | Export/navigation preflight detects changed source | PARTIAL: with live alerts off, native JSON export preflight rejects the changed F8 source and disables current actions. The on-demand navigation counterpart remains. See [follow-up](artifacts/e06-slice2-native-followup.json). |
 | Sort/resize/delete | Old targets rejected; table/range binding follows its contract | pending |
 | Duplicate/missing key | Ambiguous or absent target explained; no guessed address | pending |
 | Missing treasury series | Group/period context shown without a fabricated row | pending |
@@ -83,6 +83,38 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 
 A successful Office stand-in run does not complete this record. Add Windows/web
 records separately if those platforms become delivery targets.
+
+## 2026-12-04 native export-preflight and formula follow-up
+
+[Follow-up evidence](artifacts/e06-slice2-native-followup.json) retains actual
+native observations and four screenshots. With on-demand monitoring, the prior
+Current result remained visible after F8 changed from -400 to numeric 400.
+Downloading JSON reverified the source, rejected the mismatch, displayed
+Historical/Blocked and disabled current report/navigation actions. A rerun read
+the corrected value and passed. Live monitoring was restored afterward.
+
+On `Formula!A1:B3`, a native range policy (`value` minimum 0, row key `id`, blank
+policy fail) reported one invalid row for the actual `=NA()` cell. The retained
+finding named `error`, and its navigation selected B2 with `=NA()` visible in
+the formula bar. Editing it to `=1+1` produced Stale and disabled current actions;
+a fresh run passed the one rule, with both source values visibly 2. This verifies
+that specific error/edit/recalculation loop, not pending/manual calculation or
+equal-value formula identity.
+
+Native Go To then timed out before the equal-value formula case. The user
+foregrounded Excel and dismissed dialogs, but reconnection and an automation
+reset still timed out. Restart recovery was requested. No remaining case, new
+native exports, live video, full host acceptance or external review is inferred.
+The source workbook was not saved during this follow-up. Initial formula-bar
+append and focus/chooser interruptions are disclosed in the evidence.
+
+The new P-06 preparation helper adds a legacy saved policy sheet and optional
+explicit sideload parts without rewriting source worksheets or formula caches.
+Six new controls plus existing acceptance/example controls pass (24 total).
+The first full runtime run hit sandbox loopback restrictions (2 failures,
+16 setup errors, 3,777 passes); the loopback-enabled rerun passes all 3,795 tests.
+Ruff/format and mypy pass. Browser/runtime smoke evidence from the earlier
+checkpoint is unchanged and was not rerun for this fixture-only addition.
 
 ## 2026-12-04 slice 2 native progress and regression recovery
 

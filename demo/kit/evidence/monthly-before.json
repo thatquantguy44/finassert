@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-05T02:43:18Z",
+  "input": {
+    "format": "xlsx",
+    "header_row": 5,
+    "locator": "practice/monthly-performance-audit.xlsx",
+    "max_row": 17,
+    "sheet": "Audit input",
+    "workbook": {
+      "hidden_columns": {
+        "count": 0,
+        "examples": [],
+        "truncated": false
+      },
+      "hidden_region_policy": "include",
+      "hidden_rows": {
+        "count": 0,
+        "examples": [],
+        "truncated": false
+      },
+      "sheet_state": "visible"
+    }
+  },
+  "policy": {
+    "assumptions": [
+      "Each row is one calendar month in one stable strategy and benchmark comparison.",
+      "Periodic values are simple total returns with no intraperiod cash-flow reconstruction.",
+      "Strategy returns are net of management and transaction costs.",
+      "Benchmark returns are gross of fees.",
+      "Both series are denominated in USD and use calendar month-end valuation.",
+      "The workbook starts with one deliberate June strategy cumulative discrepancy."
+    ],
+    "description": "Audit the workbook's synthetic monthly periodic and reported cumulative returns.",
+    "digest": "sha256:cda5e28da9d624ce42a1017bd17418d43777447f2255a5d7eaf46cd98dc3504a",
+    "name": "Synthetic monthly strategy and benchmark audit",
+    "rules": [
+      {
+        "effective_parameters": {
+          "base_currency": "USD",
+          "benchmark_fee_treatment": "gross of fees",
+          "benchmark_id": "benchmark-demo",
+          "benchmark_return": "Benchmark monthly return",
+          "max_violations": 20,
+          "period_end": "Period end",
+          "periodic_return_unit": "fraction",
+          "reported_benchmark_cumulative": "Reported benchmark cumulative",
+          "reported_return_unit": "fraction",
+          "reported_strategy_cumulative": "Reported strategy cumulative",
+          "row_key": "Source row ID",
+          "severity": "error",
+          "strategy_fee_treatment": "net of management and transaction costs",
+          "strategy_id": "strategy-demo",
+          "strategy_return": "Strategy monthly return",
+          "tolerance": {
+            "absolute": "0.0001",
+            "relative": 0
+          },
+          "valuation_convention": "calendar month-end total return",
+          "window_end": "2024-12-31",
+          "window_start": "2024-01-31"
+        },
+        "factory": "monthly_performance_audit",
+        "parameters": {
+          "base_currency": "USD",
+          "benchmark_fee_treatment": "gross of fees",
+          "benchmark_id": "benchmark-demo",
+          "benchmark_return": "Benchmark monthly return",
+          "max_violations": 20,
+          "period_end": "Period end",
+          "periodic_return_unit": "fraction",
+          "reported_benchmark_cumulative": "Reported benchmark cumulative",
+          "reported_return_unit": "fraction",
+          "reported_strategy_cumulative": "Reported strategy cumulative",
+          "row_key": "Source row ID",
+          "severity": "error",
+          "strategy_fee_treatment": "net of management and transaction costs",
+          "strategy_id": "strategy-demo",
+          "strategy_return": "Strategy monthly return",
+          "tolerance": "0.0001",
+          "valuation_convention": "calendar month-end total return",
+          "window_end": "2024-12-31",
+          "window_start": "2024-01-31"
+        },
+        "rule_id": "performance.monthly_performance_audit",
+        "summary": "Checks monthly coverage and inputs, then ties reported strategy and benchmark cumulative returns to the periodic returns.",
+        "title": "Monthly performance matches periodic returns"
+      }
+    ],
+    "version": 1
+  },
+  "report": {
+    "blocking_failures": 1,
+    "counts_by_outcome": {
+      "error": 0,
+      "failed": 1,
+      "passed": 0,
+      "skipped": 0
+    },
+    "counts_by_severity": {
+      "error": 1,
+      "info": 0,
+      "warning": 0
+    },
+    "passed": false,
+    "results": [
+      {
+        "blocking": true,
+        "diagnostics": [
+          {
+            "count": 0,
+            "kind": "reported_input_issues",
+            "limit": 20,
+            "observations": [],
+            "truncated": false
+          },
+          {
+            "count": 1,
+            "kind": "tie_out_violations",
+            "limit": 20,
+            "observations": [
+              {
+                "absolute_tolerance": "0.0001",
+                "code": "strategy_tie_out",
+                "difference": "0.010000000000",
+                "expected": "0.061520150601",
+                "field": "Reported strategy cumulative",
+                "message": "Reported cumulative strategy return does not tie out.",
+                "observed": "0.071520150601",
+                "period_end": "2024-06-30",
+                "source_position": 9,
+                "source_row": "src-2024-06"
+              }
+            ],
+            "truncated": false
+          }
+        ],
+        "expected": {
+          "comparison_count": 24,
+          "issue_count": 0
+        },
+        "message": "Monthly performance audit found 1 issue(s) across 12 month(s).",
+        "metadata": {
+          "base_currency": "USD",
+          "benchmark_fee_treatment": "gross of fees",
+          "benchmark_id": "benchmark-demo",
+          "columns": {
+            "benchmark_return": "Benchmark monthly return",
+            "period_end": "Period end",
+            "reported_benchmark_cumulative": "Reported benchmark cumulative",
+            "reported_strategy_cumulative": "Reported strategy cumulative",
+            "row_key": "Source row ID",
+            "strategy_return": "Strategy monthly return"
+          },
+          "period_count": 12,
+          "reference": {
+            "complete_months": 12,
+            "summary": {
+              "annualized_geometric_unavailable_reason": null,
+              "annualized_tracking_error": "0E-49",
+              "benchmark_annualized_geometric_return": "0.061677811864499568789707617431640625",
+              "benchmark_cumulative_return": "0.061677811864499568789707617431640625",
+              "complete_months": 12,
+              "cumulative_return_difference": "0.065147218267470151871493382568359375",
+              "strategy_annualized_geometric_return": "0.126825030131969720661201",
+              "strategy_cumulative_return": "0.126825030131969720661201",
+              "tracking_error_unavailable_reason": null
+            }
+          },
+          "return_units": {
+            "periodic": "fraction",
+            "reported": "fraction"
+          },
+          "strategy_fee_treatment": "net of management and transaction costs",
+          "strategy_id": "strategy-demo",
+          "tie_out": {
+            "absolute_tolerance": "0.0001",
+            "comparison_count": 24,
+            "issue_count": 1,
+            "reported_input_issue_count": 0,
+            "reported_input_issue_counts": {},
+            "tie_out_failure_counts": {
+              "strategy_tie_out": 1
+            },
+            "tie_out_issues_truncated": false
+          },
+          "valuation_convention": "calendar month-end total return",
+          "window": {
+            "end": "2024-12-31",
+            "expected_months": 12,
+            "start": "2024-01-31"
+          }
+        },
+        "observed": {
+          "comparison_count": 24,
+          "issue_count": 1
+        },
+        "outcome": "failed",
+        "passed": false,
+        "rule_id": "performance.monthly_performance_audit",
+        "rule_name": "Monthly performance matches periodic returns",
+        "severity": "error",
+        "tolerance": {
+          "absolute": "0.0001",
+          "relative": 0
+        }
+      }
+    ],
+    "warnings": 0
+  },
+  "schema_version": 1,
+  "tool": {
+    "name": "finassert",
+    "version": "0.1.0"
+  }
+}

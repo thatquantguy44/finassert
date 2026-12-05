@@ -1,0 +1,81 @@
+Find and correct a holdings error
+=================================
+
+Audience: Analysts and prospective users
+Format: narrated illustrated explainer. Synthetic data. Samantha synthetic voice.
+Visuals reconstruct verified behavior. This is not new native Excel footage.
+Performance correction evidence uses Python and CLI; native P-06 acceptance remains pending.
+
+00:00:00,000  Validate financial data in Excel
+Show: 01-user-demo, slide 1
+
+This walkthrough shows how finassert turns an explicit financial assumption into a finding you can inspect and reproduce.
+
+We use a synthetic two-position portfolio, with one deliberate error.
+
+The visuals explain a previously verified native Excel workflow. They are not a new screen recording.
+
+00:00:18,000  Start with the assumption behind the check
+Show: 01-user-demo, slide 2
+
+The policy describes a single long-only portfolio. Its position weights are fractions, and cash belongs in the weight total.
+
+The weights are forty and sixty percent, so they add to one.
+
+The first position has a market value of minus four hundred. Under this policy, that value violates the nonnegative market-value check.
+
+This assumption needs review for each use case. Other instruments can legitimately have negative market values.
+
+00:00:45,000  Bind the exact source before running
+Show: 01-user-demo, slide 3
+
+In Excel, select the complete source rectangle, including the header in row seven, and choose Use selected range.
+
+Confirm the worksheet, the exact address, two physical data rows and six columns before running.
+
+Choose the workbook's actual date system. The prepared filtered-row workbook uses the nineteen-oh-four system.
+
+00:01:05,500  A current snapshot can still contain a failure
+Show: 01-user-demo, slide 4
+
+Run the long-only holdings policy. The initial result has two passed checks and one failure.
+
+Current describes the source snapshot at its last successful verification. A Current result can still contain a financial failure.
+
+The failing observation points to Excel row eight. In the verified native workflow, Select cell in row eight selects cell F eight.
+
+00:01:27,000  Correct the source, then run again
+Show: 01-user-demo, slide 5
+
+The analyst changes the source value from minus four hundred to four hundred.
+
+That edit makes the prior live result Stale. The analyst must rerun before relying on current report actions.
+
+Run checks again. finassert rereads the bound source and shows three passed checks for the corrected sample.
+
+The checker preserves the input. The analyst makes the correction deliberately in the source.
+
+00:01:49,500  Retain the policy with the report
+Show: 01-user-demo, slide 7
+
+Retain the report together with the policy. The report explains the observation, while the policy states what the checker evaluated.
+
+Use HTML or workbook result sheets for review, and JSON for structured replay and comparison.
+
+A saved export describes an earlier snapshot. Reopen the workbook and run again when you need a current result.
+
+00:02:11,500  Try one file with a discrepancy you can explain
+Show: 01-user-demo, slide 10
+
+Start your own demonstration with one file and one discrepancy you can explain.
+
+Confirm the assumptions first, show the source correction, then retain the policy and report together.
+
+A pass means the configured checks did not block. It covers the rules and assumptions you selected.
+
+Recording cues
+---------------
+Hold the source and finding on screen long enough to read the value.
+Show every state transition only after the app visibly reaches it.
+Use retained exports if native capture fails and identify them as historical evidence.
+Never describe an illustration or terminal reconstruction as live native footage.

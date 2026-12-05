@@ -14,8 +14,32 @@
   source-navigation/correction/rerun observations, and compare its normalized
   evidence with the CLI. The
   [master handoff](../../docs/handoff.md#next-up) owns project order.
+- **Native setup** The [P-06 fixture helper](artifacts/prepare_p06_fixture.py)
+  adds a matching legacy saved policy and optional explicit sideload parts
+  without rewriting original source/formula/cache parts. Six controls pass;
+  [prepared identity](artifacts/p06-prepared-fixture.json) is setup evidence only.
+  The [prepared input](artifacts/p06-prepared-input.xlsx) is retained for replay.
+  Native opening, correction and exports remain unverified.
 
 ## Entries
+
+### 2026-12-04 — Prepare native policy loading while capture is interrupted
+
+Added the [disposable fixture helper](artifacts/prepare_p06_fixture.py) and
+[repeat command](plan.md#disposable-p-06-setup). It preserves original source
+worksheet/table/style/shared-string/formula/cache bytes while adding a legacy
+`finassert policy` sheet and optional explicitly supplied sideload pane. Six
+controls verify policy identity, the seeded June failure and 24 comparisons,
+preservation, and rejection of overwritten inputs or conflicting metadata.
+The [prepared workbook](artifacts/p06-prepared-input.xlsx) is retained; its local
+working copy is `output/native-finish/monthly-performance-native.xlsx`.
+
+The helper plus existing Excel acceptance and monthly example controls pass
+(24 tests). All 3,795 runtime tests pass after rerunning with loopback access;
+the initial sandbox server-binding failures remain disclosed under 0016.
+Ruff/format and mypy pass. No native P-06 acceptance, new browser/smoke or
+full E-06 completion is claimed. Native capture is still blocked after the
+user's foreground recovery and automation reset. The master keeps E-06 first.
 
 ### 2026-12-04 — Record the authorized six-slice branch sequence
 
