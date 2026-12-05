@@ -36,6 +36,9 @@ captioned explainers, editable user/technical decks and synthetic practice files
 These illustrated videos use retained native evidence and actual Python/CLI
 replays. They add no native acceptance or release capability claim. The local
 media handoff is `demo/handoff.md`; the engineering order below is unchanged.
+[Spec 0022](https://github.com/thatquantguy44/finassert/blob/main/specs/0022/spec.md) proposes exploring QuantSmith frontend
+discovery and reusable workflows for those demos. Its architecture and priority
+are not yet decided; QuantSmith's actual workflow model must first be inspected.
 
 The seven-priority delivery now provides corrected workbook input, shared
 adapter contracts, bounded diagnostics, verified cash/NAV parity, Excel report
