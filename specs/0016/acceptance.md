@@ -83,6 +83,43 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 A successful Office stand-in run does not complete this record. Add Windows/web
 records separately if those platforms become delivery targets.
 
+## 2026-12-04 table fixture recovery and partial native acceptance
+
+[Observed evidence](artifacts/e06-table-fixture-recovery.json) records the new
+branch's first E-06 work on Excel for Mac 16.115.3. The old generator again
+prompted repair of `xl/tables/table1.xml`. Its numeric totals sentinel was
+described as a text label. A consistent custom totals formula (`=-99999`),
+explicit totals visibility and sequential column IDs now open cleanly. The
+16 acceptance-tool controls pass, including both epochs and a check that the
+sentinel's cell and table formulas agree. These controls are not host evidence.
+
+The native 1900 table read resolved `AcceptanceHoldings` to
+`'Holdings O''Brien'!C7:H9`: two physical/parsed rows, six columns, hidden row 9
+included and totals row 10 excluded. Both dates previewed as 2026-01-01. Loading
+the saved Long-only holdings policy and running reached **Current**, with two
+passes and exactly one market-value failure at physical row 8 (`-400`), cap 20,
+one example shown and no truncation. Native Go To then selected D7, confirmed
+by Name Box and Formula Bar, without changing the binding or result.
+
+The filtered 1904 copy also opened cleanly and launched the current pane. Its
+ticker filter selects BBB, hiding the negative AAA row. The subsequent date
+selection/binding/run is **pending** because native capture failed; filtered-row
+inclusion is not inferred from clean opening or a source-summary label.
+
+Disposable workbooks are under `/tmp/finassert-next-slices-fixed/`; exact hashes
+and setup details are in the evidence. They use the explicit existing demo seed's
+task-pane parts with visibility enabled and a reference matching installed
+deployment 1.0.0.1. The initial older reference failed; no registration, trust or
+permission was changed. Current bundled source is served from
+`/tmp/finassert-next-slices-excel/` at HTTPS localhost:3002, with the optional
+reference reader disabled. Native targeting/capture failures and an unsuccessful
+diagnostic Save As are disclosed. No new exports, integrity comparison, full
+E-06, CI or external review is claimed.
+
+Resume filtered 1904 binding/validation, then the remaining native failure/race/
+keyboard cases. Historical table-repair blockers below describe earlier runs;
+this entry corrects clean-opening status only for the newly identified fixtures.
+
 ## 2026-11-20 full regression and native demo validation
 
 [Retained evidence](artifacts/e06-native-demo-validation.json) records all 3,724

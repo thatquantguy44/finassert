@@ -4,10 +4,9 @@
 
 - **Status:** E-01–E-05 implemented and verified for their slices; full E-06 pending.
   AC-01–06 and AC-08 have slice evidence; full acceptance remains pending.
-- **Branch:** `feature/excel-e06-mac-acceptance` from merged main `67c3c1c`.
-  E-04/E-05 and QuantSmith PR #28 are merged. E-06 tooling/evidence is
-  included in the enclosing delivery checkpoint; the task-pane presentation and
-  additive Home-ribbon manifest commands are uncommitted.
+- **Branch:** `work/excel-treasury-spec0020-next-slices`, from main `3dfd417`.
+  The six-slice branch starts with E-06; later P-06/U-08/U-09 and proposed
+  0020 P-07/P-08 follow the master ordering.
 - **Earlier PRs:** [#22](https://github.com/thatquantguy44/finassert/pull/22) and
   [#24](https://github.com/thatquantguy44/finassert/pull/24) are merged.
 - **Issue:** [#23](https://github.com/thatquantguy44/finassert/issues/23) has no
@@ -50,18 +49,15 @@
   results-sheet cells and CLI match; source and existing-sheet integrity pass.
   See [completion](artifacts/ac07-native-completion.json). Prior partial evidence
   and entries remain historical; full E-06 and external review stay open.
-- **Native stopping point:** `dist/demo/finassert-demo.xlsx` is open with a
-  Current three-pass 1904 result, completed results/policy sheets and actual
-  downloaded JSON/HTML/YAML. Canonical exports/CLI and exact source integrity pass.
-  Native 50,000-row diagnostics also pass again. See the
-  [demo record](artifacts/e06-native-demo-validation.json).
-- **Setup recovery:** HTTPS port 3002 now serves `/tmp/finassert-guide-build` with the
-  existing development certificate. The native AC-07 evidence retains its original
-  bundled-page hash; the current pane includes the 0019 guide download link.
-  On 2026-11-20 the absent build was recreated with verified bundled Pyodide,
-  native ribbon launches were observed, then the guide-enabled build was served.
-  The manifest still exactly matches installed finassert.xml; no registration or
-  certificate-trust change was needed. Native clicking of the guide link is separate.
+- **Native stopping point:** The disposable filtered 1904 table fixture opens
+  cleanly with the current pane, but date selection/binding/run remains pending
+  after native capture failures. The 1900 table run passes its expected acceptance
+  behavior; see the newest entry and partial evidence. Earlier saved demo/export
+  records below remain historical evidence, not results from this session.
+- **Setup recovery:** Current HTTPS localhost:3002 serves
+  `/tmp/finassert-next-slices-excel` using the existing development certificate
+  and 1.0.0.1 manifest. The optional reference reader is disabled for acceptance.
+  No registration, permissions or certificate trust changed.
 - **Tooling/checks:** `prepare_ac07_fixture.py` preserves the task-pane parts of
   an explicitly supplied Office-generated seed. Thirteen harness checks, Ruff/
   format, mypy (64 modules), strict docs, 116 local/repository links/anchors and
@@ -81,11 +77,30 @@
   lint/format, mypy, both Excel smoke modes, shared browser and installed packages.
   Updated tests to enter/leave the focused Settings view. Seed recovery now accepts
   native numbered web-extension parts by content type (14 harness controls).
-- **Next:** Finish clean table/hidden/filtered and remaining native failure/race/
-  keyboard cases and record review under master ordering. The 1904 small loop
-  and Home-ribbon launches are now verified; full E-06 remains open.
+- **Next:** Finish native filtered-row validation, then remaining failure/race/
+  keyboard cases and external review. Clean table opening and native 1900
+  hidden-row/totals behavior now pass; see the newest entry. Full E-06 remains open.
 
 ## Entries
+
+### 2026-12-04 — Repair totals fixtures and start native table acceptance
+
+On `work/excel-treasury-spec0020-next-slices` from main `3dfd417`, replaced the
+numeric totals sentinel's inconsistent text label with a matching custom table
+and cell formula, explicit totals visibility and sequential column IDs. The
+16 harness controls, focused Ruff/format, strict MkDocs, 119 local/repository
+links/anchors and whitespace checks pass. Native Excel 16.115.3
+opens the corrected fixture without repair. The 1900 table run includes hidden
+row 9, excludes totals row 10, previews both dates as 2026-01-01 and reaches
+Current with one expected row-8 failure and two passes. Go To D7 preserves the
+binding/result. See [actual observations and limits](artifacts/e06-table-fixture-recovery.json).
+
+The filtered 1904 copy opens cleanly, but its binding/run remains pending after
+capture failures. The obsolete seed reference version was updated only in the
+disposable copy to match installed 1.0.0.1; no registration/trust changes. Failed
+repair/capture/save attempts are disclosed. No new retained exports, integrity
+comparison, full regressions, CI or external review is claimed. Next complete
+filtered-row validation, then the remaining native failure/race/keyboard cases.
 
 ### 2026-11-20 — Named native panes and clearer failure actions
 

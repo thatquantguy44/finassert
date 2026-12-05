@@ -113,6 +113,27 @@ def test_ac07_recovery_never_replaces_its_seed(tmp_path):
     assert seed.read_bytes() == original
 
 
+@pytest.mark.parametrize("epoch", ["1900", "1904"])
+def test_e06_totals_sentinel_has_matching_table_and_cell_formula(tmp_path, epoch):
+    module("prepare_e06_fixtures").prepare(tmp_path)
+    book = load_workbook(tmp_path / f"holdings-{epoch}.xlsx")
+    sheet = book["Holdings O'Brien"]
+    table = sheet.tables["AcceptanceHoldings"]
+    assert table.ref == "C7:H10"
+    assert table.autoFilter.ref == "C7:H9"
+    assert table.totalsRowShown and table.totalsRowCount == 1
+    column = table.tableColumns[3]
+    assert column.totalsRowLabel is None
+    assert column.totalsRowFunction == "custom"
+    assert sheet["F10"].value == "=" + column.totalsRowFormula.attr_text == "=-99999"
+    assert sheet.row_dimensions[9].hidden
+    book.close()
+    source = read_workbook(
+        tmp_path / f"holdings-{epoch}.xlsx", sheet="Holdings O'Brien", header_row=7, max_row=9
+    )
+    assert source.column("market_value") == ([-400, 600], [8, 9])
+
+
 @pytest.fixture(params=["1900", "1904"])
 def exported(tmp_path, request):
     module("prepare_e06_fixtures").prepare(tmp_path)

@@ -23,13 +23,13 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 
 ## Current state
 
-- **Last worked on:** Installed pinned EGM in Codex CLI and added the Finassert contributor workflow guide for Spec 0021.
+- **Last worked on:** Created the six-slice work branch from current main and repaired the E-06 synthetic table totals definition; observed native 1900 table/hidden-row/totals behavior.
 - **Highest priority:** E-06 — Full Mac acceptance and regressions.
-- **Next pickup:** Complete clean native table/hidden/filtered and remaining failure/race/keyboard cases, then record external review separately.
-- **Verification:** Upstream packaging/link tests, strict MkDocs, and distribution isolation passed. Installed-wheel smoke verification fails identically on clean main.
-- **Stopping point:** Codex CLI lists all eight EGM skills. The synthetic pilot and other host acceptance are pending.
-- **Branch:** `spec/0021-elephant-goldfish-model`, based on main `4a2dbcc`.
-- **Main baseline commits:** `f34b310` merged the P-03/P-04 composite audit and policy traceability in PR #32. `8f14c66` merged QuantSmith configuration PR #30.
+- **Next pickup:** Finish native filtered-row validation, then the remaining failure/race/keyboard cases; record external review separately.
+- **Verification:** Acceptance-tool controls: 16 passed. Focused Ruff/format and whitespace checks pass. Native 1900 table read/run reached Current with the expected one failure and two passes; filtered 1904 clean opening is observed, but its binding/run is pending after capture failures. Strict MkDocs and 119 local/repository links and anchors pass; no full regression, CI or new export-parity claim.
+- **Stopping point:** The branch and six-slice sequence are recorded; the table fixture repair and partial native acceptance are complete. Filtered-row validation, remaining E-06, P-06, U-08 and U-09 remain open; P-07/P-08 remain proposed follow-ons.
+- **Branch:** `work/excel-treasury-spec0020-next-slices`, from `origin/main` at `3dfd417` (PR #34 merged).
+- **Main baseline commits:** `3dfd417` merged EGM contributor guidance in PR #34; `4a2dbcc` merged the P-05 workbook in PR #33. `f34b310` merged the P-03/P-04 audit in PR #32.
 - **Delivered:** E-01–E-05 and the pinned local reference reader are merged.
   Native scale/exports/CLI/integrity and the small 1900 correction loop are verified.
   Native ribbon visibility and both launch routes are now observed. Full E-06,
@@ -39,25 +39,19 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
   and [HTML](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/ac07-native-passed-report.html)
   retain canonical passing results, hashes and actual observations. Earlier partial
   evidence and handoffs remain historical.
-- **Native state:** `finassert-demo.xlsx` has Sheet1!C7:H9, numeric F8=400,
+- **Retained demo state:** `finassert-demo.xlsx` has Sheet1!C7:H9, numeric F8=400,
   explicit 1904 dates, three passing checks and completed results/policy sheets.
   Actual JSON/HTML/YAML and the workbook are under `dist/demo/`. Retained
   [demo evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-native-demo-validation.json)
   records native 50,000-row diagnostics, 1904 correction/Stale/reread/export,
   canonical CLI parity, exact source integrity and targeting interruptions.
-- **Local host:** HTTPS `https://localhost:3002` now serves the fully bundled
-  build at `/tmp/finassert-quantsmith-build` with the existing development
-  certificate and installed manifest deployment 1.0.0.1. The verified PDF is available at
-  `/api/finassert/v1/user-guide.pdf`; metadata is at `/api/finassert/v1/user-guide`.
-  The optional QuantSmith API now defaults to the local checkout at
-  `/Users/joshualutkemuller/Documents/Quant Sandbox/agentic_workflows/qf_workflow_sdk_public`,
-  pinned to `d090cc3e7ddd6066fdef14bdfa76262f37c5ff50`; GitHub remains an explicit
-  loopback-only mode. Certificate trust and add-in permissions remain unchanged.
-- **Fixture recovery:** The explicit seed-preserving tool now recognizes
-  web-extension parts by content type, including Excel's saved numbered names.
-  Fourteen harness controls pass. Synthetic 1904 opened cleanly and completed
-  the small native loop; clean table opening remains a separate pending case.
-- **Verification recovery:** The current full suite passes 3,785 tests; 111 Excel
+- **Local host:** HTTPS `https://localhost:3002` serves the current bundled build
+  from `/tmp/finassert-next-slices-excel` using the existing development
+  certificate and installed 1.0.0.1 manifest. The optional QuantSmith reader is
+  disabled for this acceptance run. No registration, permission or certificate
+  trust change was made. The old temporary build paths below are historical.
+- **Fixture recovery:** The table totals sentinel now uses matching custom table/cell formulas and opens cleanly. Sixteen harness controls pass. The new 1900 table read/run includes hidden row 9, excludes totals and retains the expected row-8 failure. Filtered 1904 clean opening is observed; validation remains pending. See [partial evidence](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-table-fixture-recovery.json).
+- **Prior verification baseline:** The earlier full suite passed 3,785 tests; 111 Excel
   browser-job tests are skipped because that bundled job was not run. The prior
   guide delivery rerun passed 3,742 runtime and all 111 Python Playwright tests.
   Installing the current checkout wheel locally resolves the MCP subprocess
@@ -72,10 +66,10 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
 ## Next up
 
 1. E-06 — Full Mac acceptance and regressions.
-   The small 1900 correction/Stale/reread/pass/export/CLI loop now passes.
-   Home-ribbon launches and the native 1904 correction/export loop also pass.
-   Finish clean table/hidden/filtered and remaining failure/race/keyboard cases;
-   retain actual evidence and record external review.
+   Clean table opening and a native 1900 table/hidden-row/totals run now pass.
+   Finish native filtered-row validation and remaining failure/race/keyboard
+   cases; retain actual evidence and record external review. Earlier small
+   1900/1904 correction/export loops and Home-ribbon launches remain verified.
 2. Performance and backtest integrity — 0020.
    P-02 fixtures, P-03 AC-01/AC-02 acceptance and P-04 composite rule, starter
    policy and configured/effective parameter export are complete. P-05 now
@@ -87,6 +81,13 @@ and the roadmap defer to this ordering; numbered spec.md files own requirements.
    Keep matching/vintage/cutoff, zero-actual and limit-combination contracts explicit.
 4. Debt principal and issuance — 0012 U-09.
    Finalize conventions and extend 0002 before promoting new public rules.
+5. Continue spec 0020 with P-07 point-in-time evidence design, then P-08
+   minimum-variance assurance and reference-solver design. These remain proposed.
+
+The user authorized this branch for six slices: E-06 table/visibility and
+failure/race/keyboard; P-06 native correction and exports/CLI parity; U-08; U-09.
+The [branch sequence](https://github.com/thatquantguy44/finassert/blob/main/specs/0020/plan.md#authorized-branch-sequence-2026-12-04)
+records those subdivisions and the later 0020 design work.
 
 ## Commit context
 
@@ -97,8 +98,12 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```json
 {
   "version": 1,
-  "prior_head": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
+  "prior_head": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
   "recent_commits": [
+    {
+      "commit": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
+      "subject": "Merge pull request #34 from thatquantguy44/spec/0021-elephant-goldfish-model"
+    },
     {
       "commit": "4a2dbcc31c8000affb3cb1560ad0edddfa400cf0",
       "subject": "Merge pull request #33 from thatquantguy44/spec/0020-p05-workbook-p06-excel-parity"
@@ -114,30 +119,22 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
     {
       "commit": "dcc2362db7c69dc12fc2212477943b99aaf92fcf",
       "subject": "Merge pull request #29 from thatquantguy44/feature/excel-e06-mac-acceptance"
-    },
-    {
-      "commit": "67c3c1c6ea17bf0c88f4ab62bc927a292db058b6",
-      "subject": "Merge pull request #28 from thatquantguy44/feature/quantsmith-readonly-docs"
     }
   ],
   "changed_paths": [
-    "AGENTS.md",
-    "CONTRIBUTING.md",
-    "docs/agent-workflow.md",
     "docs/handoff.md",
     "docs/roadmap.md",
-    "mkdocs.yml",
-    "specs/0021/AGENTS.md",
-    "specs/0021/contracts.md",
-    "specs/0021/handoff.md",
-    "specs/0021/plan.md",
-    "specs/0021/roadmap.md",
-    "specs/0021/spec.md",
-    "specs/0021/tasks.md",
-    "specs/README.md"
+    "specs/0016/acceptance.md",
+    "specs/0016/artifacts/e06-table-fixture-recovery.json",
+    "specs/0016/artifacts/prepare_e06_fixtures.py",
+    "specs/0016/handoff.md",
+    "specs/0016/tasks.md",
+    "specs/0020/handoff.md",
+    "specs/0020/plan.md",
+    "tests/unit/test_excel_acceptance_tools.py"
   ],
-  "project_sha256": "46e11bdb66f2cb35a22ebd1a97acecea55cd7774eca763609913b0acb989eff5",
-  "reviewed_sections_sha256": "a646e57a7db6019d58ee8f32221832674f4c519f6affe0dc93ec7fe59e32b930"
+  "project_sha256": "8fcf8744fd9c60758e4ac8ac190797f389857794cc48264dd5a3a75e3a24ce7a",
+  "reviewed_sections_sha256": "f38130d3b882a7fe326395019c9f2e37b1f38909ee9c773d34e0c1a8d0387372"
 }
 ```
 <!-- /finassert-handoff-checkpoint -->
@@ -156,6 +153,16 @@ use `git log -5 --oneline` for the live tip. Regenerate with --refresh.
 ```
 
 ## Entries
+
+### 2026-12-04 — Start the six-slice branch and repair native table fixtures
+
+- **Worked on:** Created the six-slice work branch from current main and repaired the E-06 synthetic table totals definition; observed native 1900 table/hidden-row/totals behavior.
+- **Stopping point:** The branch and six-slice sequence are recorded; the table fixture repair and partial native acceptance are complete. Filtered-row validation, remaining E-06, P-06, U-08 and U-09 remain open; P-07/P-08 remain proposed follow-ons.
+- **Priorities:** E-06 — Full Mac acceptance and regressions.
+- **Next pickup:** Finish native filtered-row validation, then the remaining failure/race/keyboard cases; record external review separately.
+- **Verification:** Acceptance-tool controls: 16 passed. Focused Ruff/format and whitespace checks pass. Native 1900 table read/run reached Current with the expected one failure and two passes; filtered 1904 clean opening is observed, but its binding/run is pending after capture failures. Strict MkDocs and 119 local/repository links and anchors pass; no full regression, CI or new export-parity claim.
+- **Branch / PR:** `work/excel-treasury-spec0020-next-slices`, based on merged main `3dfd417`; no PR yet.
+- **Decisions / blockers:** Preserve the six requested slices before continuing 0020 P-07/P-08. Native capture timeouts and ScreenCaptureKit failures interrupted filter testing; user foregrounding restored control temporarily. Full host acceptance and external review remain open. No production financial/API behavior changed.
 
 ### 2026-12-01 — Install EGM and implement contributor discovery
 

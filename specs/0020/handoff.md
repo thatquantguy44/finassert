@@ -5,8 +5,8 @@
 - **Status** Proposed pending P-06 native Excel parity and package evidence.
 - **Completed** P-03 AC-01/AC-02 acceptance, P-04 runtime implementation, and
   P-05 portable workbook/Python/CLI delivery.
-- **Branch** `spec/0020-p05-workbook-p06-excel-parity`, based on merged main at
-  `f34b310`.
+- **Branch** `work/excel-treasury-spec0020-next-slices`, based on merged main at
+  `3dfd417`. The earlier P-05 delivery is merged in PR #33.
 - **Design** The user confirmed one composite rule and complete policy parameter
   traceability. Specifications 0005 and 0007 now define the additive artifact
   contract; the [decisions](decisions.md) record the implemented API.
@@ -16,6 +16,17 @@
   [master handoff](../../docs/handoff.md#next-up) owns project order.
 
 ## Entries
+
+### 2026-12-04 — Record the authorized six-slice branch sequence
+
+Created `work/excel-treasury-spec0020-next-slices` from main `3dfd417` and recorded
+the six requested slices in the [plan](plan.md#authorized-branch-sequence-2026-12-04).
+E-06 table/visibility and failure/race/keyboard work precedes P-06 native
+correction and export/CLI parity, then 0012 U-08/U-09. Continue this spec with
+proposed P-07 point-in-time design and P-08 minimum-variance assurance/reference
+solver design after those slices. No P-06 acceptance or follow-on implementation
+is claimed. The first E-06 work repairs the fixture's totals definition and
+retains partial native evidence under 0016; the master keeps E-06 first.
 
 ### 2026-11-21 — Build the P-05 worked performance workbook and replay
 

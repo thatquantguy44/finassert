@@ -109,8 +109,12 @@ without skipping its dependencies. Check completion only with recorded evidence.
     integrity. Native 50,000-row diagnostics pass again. All 3,724 runtime and
     110 browser regressions pass after test-navigation/fixture-seed repairs;
     see [demo validation](artifacts/e06-native-demo-validation.json).
-  - [ ] Complete clean table opening, hidden/filtered and remaining native
-    failure/race/keyboard cases. Record review separately.
+  - [x] Repair the synthetic table totals definition and observe clean opening
+    plus a native 1900 table run with hidden row 9 included and totals excluded.
+    Sixteen harness controls pass; see the [partial native evidence](artifacts/e06-table-fixture-recovery.json).
+  - [ ] Complete filtered-row validation and remaining native failure/race/
+    keyboard cases. The filtered 1904 fixture opens cleanly; its binding/run
+    remains pending after native capture failures. Record review separately.
 
 ## Acceptance ledger
 

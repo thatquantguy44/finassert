@@ -51,8 +51,9 @@ Next engineering work:
    E-04 now adds guarded bounded diagnostic navigation with native F8 evidence.
    E-05 adds verified evidence/safe output. E-06's native 1900 correction loop
    now passes with actual export/CLI/integrity evidence, including the native
-   1904 repeat. Next are clean table/hidden/filtered and remaining
-   failure/race/keyboard cases.
+   1904 repeat. Clean table opening and a 1900 table run including the hidden
+   row and excluding totals now pass. Next are filtered-row validation and
+   remaining failure/race/keyboard cases.
    Range mode requires stable ExcelApi 1.13; table mode keeps the 1.7 floor.
 2. Continue the first [0020 performance and backtest integrity](handoff.md#next-up)
    milestone. P-02 fixtures are complete; P-03 AC-01/AC-02 and P-04 rule,
@@ -68,6 +69,15 @@ Next engineering work:
 5. Extend platform pilots and remaining adapter/grouped-rule requests based on
    demonstrated inputs. Local QuantSmith installation/orchestration belongs in its
    own repository and consumes the verified finassert bundle.
+
+The user selected `work/excel-treasury-spec0020-next-slices` from main `3dfd417`
+for six reviewable slices: E-06 table/visibility and failure/race/keyboard;
+P-06 native correction and export/CLI parity; U-08; U-09. The
+[branch sequence](https://github.com/thatquantguy44/finassert/blob/main/specs/0020/plan.md#authorized-branch-sequence-2026-12-04)
+then returns to proposed 0020 P-07 point-in-time evidence design and P-08
+minimum-variance assurance/reference-solver design. Native table progress is
+[retained separately](https://github.com/thatquantguy44/finassert/blob/main/specs/0016/artifacts/e06-table-fixture-recovery.json);
+none of the six slices is closed by branch creation.
 
 Additional project work:
 

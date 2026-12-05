@@ -22,6 +22,27 @@
 5. Qualify the workbook and exports, update the catalog-derived guide as needed,
    and retain actual host and CLI parity evidence.
 
+## Authorized branch sequence (2026-12-04)
+
+The user selected `work/excel-treasury-spec0020-next-slices`, based on main
+`3dfd417`, for the following six reviewable slices. These are subdivisions of
+existing tasks, not new requirement IDs. The [master handoff](../../docs/handoff.md#next-up)
+owns project ordering and actual completion status.
+
+| Slice | Owner | Delivery boundary |
+| --- | --- | --- |
+| 1 | 0016 E-06 | Clean native table opening, hidden/filtered inclusion and totals exclusion |
+| 2 | 0016 E-06 | Remaining native failure/race/keyboard cases, regressions and separately recorded external review |
+| 3 | 0020 P-06 | Native monthly-performance failure, source navigation, correction and rerun |
+| 4 | 0020 P-06 | Retained native exports, normalized CLI parity, guide and package evidence |
+| 5 | 0012 U-08 | Paired forecast accuracy with explicit matching/vintage/cutoff and limit behavior |
+| 6 | 0012 U-09 / 0002 | Final debt/issuance conventions, owner-spec amendment, implementation and independent fixtures |
+
+After those slices, continue this spec with P-07 point-in-time inputs and
+walkthrough acceptance, followed by P-08 minimum-variance inputs, independent
+checks and the reference solver example. These remain proposed design tasks;
+no solver choice, new public API or implemented optimization is implied.
+
 ## Dependencies and affected areas
 
 The date/return logic and rule registration plug into core Python and the
