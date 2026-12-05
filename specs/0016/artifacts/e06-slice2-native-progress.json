@@ -1,0 +1,128 @@
+{
+  "recorded_date": "2026-12-04",
+  "status": "PARTIAL",
+  "slice": 2,
+  "scope": "Native policy/date invalidation and keyboard navigation plus automated regressions. Remaining native cases and external review are pending.",
+  "repository_start_commit": "b0f191286a94f7b55534179c5fce39e644b527c0",
+  "branch": "work/excel-treasury-spec0020-next-slices",
+  "pull_request": 35,
+  "host": {
+    "application": "Microsoft Excel for Mac",
+    "version": "16.115.3",
+    "build": "16.115.26112915"
+  },
+  "input_reference": "e06-filtered-1904-input.xlsx",
+  "input_sha256": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469",
+  "native_cases": [
+    {
+      "case": "policy_edit",
+      "status": "PASS",
+      "action": "Changed Policy name to Long-only holdings \u2014 slice 2 in the native pane.",
+      "observed": "Existing result became Stale/Historical. HTML/JSON/results-sheet export and row-8 navigation were disabled. Policy name was restored and rerun."
+    },
+    {
+      "case": "date_edit",
+      "status": "PASS",
+      "action": "Changed interpretation from 1904 to 1900 without editing source cells, then restored 1904.",
+      "observed": "Old result cleared; export/navigation controls disappeared; fresh preview returned Ready. No prior result remained Current. Correct 1904 interpretation and dates were restored before rerunning."
+    },
+    {
+      "case": "keyboard_navigation",
+      "status": "PASS",
+      "action": "Opened View Full Validation Report, pressed Shift+Tab twice to the diagnostic action, verified its visible focus ring, and pressed Enter.",
+      "observed": "Source/policy preflight succeeded; native Name Box selected F8 and Formula Bar showed -400. Status: Selected cell in row 8. Source data was not changed.",
+      "verified_at": "2026-12-05T02:04:22.230Z"
+    },
+    {
+      "case": "on_demand_preflight",
+      "status": "PENDING",
+      "setup": "Changed session monitoring to On demand; a fresh Current result at 2026-12-05T02:07:10.456Z displayed Live alerts are off; actions reverify the source.",
+      "stopping_point": "Native capture timed out during Go To before any source edit was verified. No native missing/delayed-event preflight result is claimed."
+    }
+  ],
+  "remaining_native_cases": [
+    "On-demand changed-source action preflight",
+    "Formula/error/recalculation/manual/pending calculation states",
+    "Edit during read/check and obsolete-candidate rejection",
+    "Sort/resize/delete and old-target rejection",
+    "Duplicate/missing business-key navigation",
+    "Missing treasury series without fabricated targets",
+    "Protected/read-only output and recovery",
+    "Rebind/pane reopen event lifecycle"
+  ],
+  "automated_verification": {
+    "runtime_initial": {
+      "tests": 3789,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0
+    },
+    "runtime_initial_failure": "MCP subprocess imported an old locally installed package without finassert.assistant.",
+    "runtime_recovery": "Built the current checkout wheel and reinstalled it, without dependencies, into the repository virtual environment.",
+    "runtime_final": {
+      "tests": 3789,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "runtime_final_seconds": 60.32,
+    "browser_initial": {
+      "tests": 111,
+      "errors": 111,
+      "failures": 0,
+      "skipped": 0
+    },
+    "browser_initial_failure": "Pinned Playwright 1.55.0 Chromium/headless shell v1187 was absent; all 111 setup errors shared the missing executable.",
+    "browser_recovery": "Installed the official browser binary for pinned Playwright 1.55.0; no project dependency version changed.",
+    "browser_final": {
+      "tests": 111,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "browser_final_seconds": 200.03,
+    "focused_release_xlsx_tests": {
+      "passed": 56,
+      "seconds": 2.08
+    },
+    "lint": "Ruff check passed",
+    "format": "362 files passed Ruff format check",
+    "types": "mypy passed for 67 source files",
+    "bundled_excel_smoke": "PASS; 50,000-row Office stand-in diagnostic: 5 ms write, 606 ms read, 900 ms check/render; exact three weights/three NAV failed groups, clean data checks and unchanged input. These are not native Excel timings.",
+    "cdn_page_local_runtime_smoke": "PASS; local verified runtime files substituted for CDN requests; external CDN availability not claimed.",
+    "shared_browser_smoke": "PASS; CSV/workbook/policy workflows and retained outcomes pass.",
+    "distribution_initial_failure": "Existing installed smoke expected Summary, Results, Diagnostics, omitting the Policy sheet required by spec 0013 even without a supplied policy.",
+    "distribution_fix": "Updated only the installed smoke expected sheet inventory to Summary, Results, Policy, Diagnostics. No report writer or financial semantics changed.",
+    "distribution_after_fix": "PASS: isolated installed CLI/FX/workbook/treasury checks.",
+    "commands": [
+      "PYTHONPATH=\"$PWD/src\" .venv/bin/python -m pytest -q --ignore=tests/browser",
+      "FINASSERT_EXCEL_PAGE=/tmp/finassert-next-slices-excel/taskpane.html PYTHONPATH=\"$PWD/src\" uv run --offline --no-sync --with playwright==1.55.0 python -m pytest -q tests/browser",
+      ".venv/bin/ruff check .",
+      ".venv/bin/ruff format --check .",
+      ".venv/bin/mypy src/finassert",
+      "uv build --offline --out-dir /tmp/finassert-slice2-dist",
+      ".venv/bin/python scripts/verify_dist.py /tmp/finassert-slice2-dist",
+      "PYTHONPATH=\"$PWD/src\" uv run --offline --no-sync --with playwright==1.55.0 python scripts/smoke_excel.py /tmp/finassert-next-slices-excel/taskpane.html --serve --spike-portfolios 1000",
+      "PYTHONPATH=\"$PWD/src\" uv run --offline --no-sync --with playwright==1.55.0 python scripts/smoke_excel.py /tmp/finassert-slice2-cdn/taskpane.html --pyodide-dir /tmp/finassert-next-slices-excel/pyodide",
+      "PYTHONPATH=\"$PWD/src\" uv run --offline --no-sync --with playwright==1.55.0 python scripts/smoke_web.py /tmp/finassert-slice2-web.html --pyodide-dir /tmp/finassert-next-slices-excel/pyodide"
+    ],
+    "documentation": "Strict MkDocs and 181 local/repository links and anchors passed",
+    "whitespace": "git diff --check passed"
+  },
+  "native_interruptions": [
+    "Settings controls were visible and keyboard reachable while their accessibility subtree was unavailable. Keyboard focus and screenshots were used; no product accessibility fix is inferred.",
+    "Native scrolling attempts returned noWindowsAvailable; keyboard Command+Home successfully moved the pane to the top.",
+    "Go To capture timed out repeatedly. Reconnecting Excel also timed out. User foreground/dismissal assistance was requested asynchronously; no recovery is inferred."
+  ],
+  "native_stopping_state": "Last verified native configuration: on-demand monitoring with a Current 1904 result. Go To may remain open. Source edits were not attempted after the capture failure. Restore live monitoring after the on-demand preflight case.",
+  "not_claimed": [
+    "Complete slice 2 or full E-06",
+    "Remaining native cases merely because stand-in tests passed",
+    "External review/sign-off",
+    "New native 50,000-row measurement",
+    "Saved live-workbook integrity or new native exports in this slice",
+    "CI result for this checkpoint",
+    "Release/tag/publication",
+    "P-06 or later slices"
+  ]
+}

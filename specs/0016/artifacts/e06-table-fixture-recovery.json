@@ -1,0 +1,126 @@
+{
+  "recorded_date": "2026-12-04",
+  "source_commit": "3dfd4175810cd28e7ddf58eedb1c1fc42a861004",
+  "branch": "work/excel-treasury-spec0020-next-slices",
+  "scope": "Partial E-06 native fixture/table acceptance; full E-06 and six-slice delivery remain open.",
+  "host": {
+    "application": "Microsoft Excel for Mac",
+    "version": "16.115.3",
+    "build": "16.115.26112915",
+    "version_source": "Installed application Info.plist"
+  },
+  "build": {
+    "origin": "https://localhost:3002",
+    "page_sha256": "05f16e2a0ed78fab2e4c8899998faf6807448094a4c4b9041a608910ed64700b",
+    "manifest_sha256": "2b1d417299b76717db57c775dce059efcc30f2364f4095311e80d50daab95d38",
+    "runtime": "Pyodide 0.27.7 bundled",
+    "optional_reference": "disabled"
+  },
+  "fixture_repair": {
+    "before": "Native holdings-1900.xlsx prompted content recovery; Excel repair log named xl/tables/table1.xml.",
+    "control": "Removing the totals row from the table definition opened cleanly.",
+    "after": "Explicit totalsRowShown, sequential column IDs and matching custom totals formula/cell =-99999 opened cleanly.",
+    "boundary": "The repaired original and rejected intermediate candidate are not counted as passing evidence."
+  },
+  "native_fixture_preparation": {
+    "generator": "prepare_e06_fixtures.py",
+    "sideload_seed": "dist/demo/ac07-1900.xlsx",
+    "seed_sha256": "b2c9da68edde0e9c58ab1d9215c1897f5f168350a6c0ceb99bd2ae3e069c4b24",
+    "changes": "Copied seed task-pane parts into disposable outputs, enabled pane visibility, and matched webextension reference version to existing installed 1.0.0.1. No manifest registration, permissions or certificate trust changed.",
+    "filtered_case": "1904 copy: ticker filter colId=1 equals BBB; worksheet filterMode=1; row 8 hidden and row 9 visible."
+  },
+  "fixtures_sha256": {
+    "current-holdings-1900.xlsx": "8507b01276d9364420ea935bb3f75aae3151260cc34e28f8ff9e9a3819bded04",
+    "filtered-holdings-1904.xlsx": "629355129ef17e30a5c6c4c4dd36a7df90e03e83f66ee0696310bc9676b0f469"
+  },
+  "observations": [
+    {
+      "case": "clean_table_open_1900",
+      "status": "observed_pass",
+      "workbook": "current-holdings-1900.xlsx",
+      "detail": "Opened without repair; Home Open validation launched current pane and engine Ready."
+    },
+    {
+      "case": "table_hidden_row_and_totals_1900",
+      "status": "observed_pass",
+      "source": "'Holdings O''Brien'!C7:H9",
+      "table": "AcceptanceHoldings",
+      "header_row": 7,
+      "physical_rows": 2,
+      "parsed_rows": 2,
+      "columns": 6,
+      "date_system": "1900",
+      "dates": [
+        "2026-01-01",
+        "2026-01-01"
+      ],
+      "preview_market_values": [
+        -400,
+        600
+      ],
+      "totals_excluded": true,
+      "hidden_row_included": 9
+    },
+    {
+      "case": "native_table_run_1900",
+      "status": "observed_pass",
+      "policy": "Saved Long-only holdings policy, three checks",
+      "freshness": "Current",
+      "verified_at": "2026-12-05T01:31:00.105Z",
+      "passed": 2,
+      "failed": 1,
+      "errors": 0,
+      "failure": {
+        "column": "market_value",
+        "row": 8,
+        "value": -400,
+        "diagnostic_count": 1,
+        "shown": 1,
+        "cap": 20,
+        "truncated": false
+      },
+      "navigation_button": "Select cell in row 8 (row 8)"
+    },
+    {
+      "case": "selection_preserves_binding",
+      "status": "observed_pass",
+      "detail": "Go To selected D7; Name Box and Formula Bar confirmed ticker header; table binding and Current result remained unchanged."
+    },
+    {
+      "case": "filtered_table_open_1904",
+      "status": "observed_pass",
+      "workbook": "filtered-holdings-1904.xlsx",
+      "detail": "Opened without repair; Home Open validation launched pane and engine Ready."
+    },
+    {
+      "case": "filtered_table_validation_1904",
+      "status": "pending",
+      "detail": "Native date selector/capture interrupted before verified binding/run. Clean opening alone does not prove filtered-row inclusion."
+    }
+  ],
+  "verification": {
+    "acceptance_harness": "16 passed in 3.19s",
+    "ruff": "Focused lint and formatting passed",
+    "whitespace": "git diff --check passed",
+    "docs": "Strict MkDocs build and 119 local/repository links and anchors passed"
+  },
+  "interruptions": [
+    "Initial obsolete 1.0.0.0 sideload reference showed Add-in Error; matching the existing 1.0.0.1 deployment resolved it.",
+    "Go To/filter attempts encountered native timeouts and ScreenCaptureKit -3811 failures. User foregrounded Excel; control recovered for D7 selection. Later filter-menu attempt lost focus and was excluded. Further date-selector captures failed.",
+    "Diagnostic Save As remained disabled; no diagnostic copy was saved and no save/integrity check is claimed."
+  ],
+  "not_claimed": [
+    "Complete slice 1",
+    "Full E-06",
+    "Filtered 1904 validation",
+    "Native exports or CLI parity for these fixtures",
+    "Source/unrelated-cell integrity across live exports",
+    "Remaining native failure/race/keyboard cases",
+    "External review",
+    "P-06",
+    "U-08",
+    "U-09",
+    "P-07/P-08 implementation",
+    "CI"
+  ]
+}

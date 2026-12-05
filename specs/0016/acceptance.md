@@ -4,8 +4,9 @@
 verified capture, JSON/HTML/results-sheet parity, CLI tie-out and source integrity
 passed on 2026-11-16. AC-07's native 1900 correction/Stale/reread/pass/export loop
 passed on 2026-11-19, including actual JSON/HTML/worksheet/CLI equality and source
-integrity. The native 1904 repeat passed on 2026-11-20; table/hidden/failure/race/
-keyboard cases remain open.
+integrity. The native 1904 repeat passed on 2026-11-20. Slice 1's table/hidden/
+filtered acceptance is complete on 2026-12-04; failure/race/keyboard cases remain
+open. See the [filtered-row completion](#2026-12-04-filtered-row-validation-completion).
 The Home-ribbon validation/settings manifest is schema-valid and has controlled
 browser-host route coverage for distinct validation and settings states; native
 Home visibility and both launch actions passed on 2026-11-20 (AC-11).
@@ -43,18 +44,18 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 | --- | --- | --- |
 | Install and load | Pane ready; capabilities recorded; unsupported host explained | PASS: current bundled pane Ready; capabilities through 1.13, calculation and startup recorded. Unsupported-host alternatives remain automated coverage. |
 | Home ribbon | finassert group exposes validation and settings; validation opens the workflow and Settings opens its distinct settings view | PASS: static manifest/browser coverage plus native Home buttons and both launch routes on 2026-11-20; validation engine Ready. |
-| Explicit table | Correct headers/body/source summary; total row excluded | pending |
+| Explicit table | Correct headers/body/source summary; total row excluded | PASS: native 1900 hidden-row and 1904 filtered-row table reads resolve C7:H9, two physical/parsed rows and six columns; totals row 10 excluded. [Slice 1](artifacts/e06-filtered-rows-completion.json). |
 | Fixed offset range | C7:H20-style bounds and physical row numbers preserved | PASS: native Sheet1!C7:H9, header 7, two physical/parsed rows, six columns; retained failure points to row 8. |
-| Filter/hidden rows | All physical data rows included and policy visible | pending |
+| Filter/hidden rows | All physical data rows included and policy visible | PASS: hidden row 9 included in native 1900; filtered-out AAA at row 8 included in native 1904 under Filter Mode. Saved policy visible; Current with one expected row-8 failure and two passes. Actual JSON/HTML and CLI retained in [slice 1](artifacts/e06-filtered-rows-completion.json). |
 | Financial failure | Negative market value fails at the correct row | PASS: Current, one failed/two passed; market_value -400 at row 8, one retained violation/cap 20. |
-| Navigate | Click/keyboard selects that row/cell without changing values | Click PASS: retained row-8 finding selects F8/-400 with fresh preflight; saved source unchanged. Keyboard case pending. |
+| Navigate | Click/keyboard selects that row/cell without changing values | PASS: native click and keyboard Enter activation both reverify and select F8/-400. Keyboard focus was reached with Shift+Tab and visibly confirmed; status says source data was not changed. See [slice 2 progress](artifacts/e06-slice2-native-progress.json). |
 | Correct in Excel | Old result visibly stale; current export disabled | PASS: native F8 edit produced Stale; HTML/JSON/results export and navigation disabled. Corrected numeric F8=400 verified by reread and saved file. |
 | Rerun | New source read; corrected input passes the intended policy | PASS: 1900 source reread displayed 400 and both dates 2026-01-01; Current with three passes. |
-| Policy/date edit | Prior result stale even when source values are unchanged | pending |
+| Policy/date edit | Prior result stale even when source values are unchanged | PASS: policy-name edit makes the result Stale/Historical and disables exports/navigation. Date interpretation change clears the old result/actions and rereads a Ready preview. Correct policy/1904 interpretation restored and rerun. See [slice 2 progress](artifacts/e06-slice2-native-progress.json). |
 | 1900 and 1904 | Same intended date, explicit interpretation in evidence | PASS: both native epochs show 2026-01-01; 1904 full small loop and export/CLI parity retained in the demo record. |
-| Formula/calc state | Recalculation invalidates; pending/manual mode handled explicitly | Automatic/Done observed; formula/recalc/manual/pending cases pending. |
+| Formula/calc state | Recalculation invalidates; pending/manual mode handled explicitly | PARTIAL: native `=NA()` produces a failed invalid-row finding and B2 navigation; correction to `=1+1` makes the result Stale and reread passes. Manual/pending and equal-value formula-only cases remain. See [follow-up](artifacts/e06-slice2-native-followup.json). |
 | Mid-read edit | No mixed/obsolete candidate becomes Current | pending |
-| Delayed event | Export/navigation preflight detects changed source | pending |
+| Delayed event | Export/navigation preflight detects changed source | PARTIAL: with live alerts off, native JSON export preflight rejects the changed F8 source and disables current actions. The on-demand navigation counterpart remains. See [follow-up](artifacts/e06-slice2-native-followup.json). |
 | Sort/resize/delete | Old targets rejected; table/range binding follows its contract | pending |
 | Duplicate/missing key | Ambiguous or absent target explained; no guessed address | pending |
 | Missing treasury series | Group/period context shown without a fabricated row | pending |
@@ -70,18 +71,162 @@ rows pending. Repeat date-sensitive cases with both workbook epochs.
 - Automated preflight: Mac checks/tooling and historical Linux checks below.
 - Native verification: scale diagnostics/capture/export/CLI/integrity and the
   [small 1900 correction loop](#2026-11-19-ac-07-native-correction-and-export-completion) pass.
-- Manual failures: generated table fixture still prompts repair; an actual repair
-  log identified its table part. Experimental metadata/filter variants did not
-  establish a clean open. Earlier generator corrections were insufficient.
+- Manual failures: the historical table-part repair blocker is resolved by the
+  corrected totals definition and observed clean opening. The earlier failed
+  variants remain disclosed; slice 1 now retains native filtered-row evidence.
 - Tested platform support statement: focused earlier Mac evidence only; full E-06
   support is not promoted by this checkpoint.
-- Remaining limitations: native table/hidden-row and remaining failure/race/keyboard
-  cases remain. Window-capture interruptions recovered during the 1900 loop;
+- Remaining limitations: native failure/race/keyboard cases remain.
+  Window-capture interruptions recovered during the 1900 loop;
   only observed actions and retained actual exports are counted.
 - Reviewer/sign-off reference: external human review pending; no sign-off inferred.
 
 A successful Office stand-in run does not complete this record. Add Windows/web
 records separately if those platforms become delivery targets.
+
+## 2026-12-04 native export-preflight and formula follow-up
+
+[Follow-up evidence](artifacts/e06-slice2-native-followup.json) retains actual
+native observations and four screenshots. With on-demand monitoring, the prior
+Current result remained visible after F8 changed from -400 to numeric 400.
+Downloading JSON reverified the source, rejected the mismatch, displayed
+Historical/Blocked and disabled current report/navigation actions. A rerun read
+the corrected value and passed. Live monitoring was restored afterward.
+
+On `Formula!A1:B3`, a native range policy (`value` minimum 0, row key `id`, blank
+policy fail) reported one invalid row for the actual `=NA()` cell. The retained
+finding named `error`, and its navigation selected B2 with `=NA()` visible in
+the formula bar. Editing it to `=1+1` produced Stale and disabled current actions;
+a fresh run passed the one rule, with both source values visibly 2. This verifies
+that specific error/edit/recalculation loop, not pending/manual calculation or
+equal-value formula identity.
+
+Native Go To then timed out before the equal-value formula case. The user
+foregrounded Excel and dismissed dialogs, but reconnection and an automation
+reset still timed out. Restart recovery was requested. No remaining case, new
+native exports, live video, full host acceptance or external review is inferred.
+The source workbook was not saved during this follow-up. Initial formula-bar
+append and focus/chooser interruptions are disclosed in the evidence.
+
+The new P-06 preparation helper adds a legacy saved policy sheet and optional
+explicit sideload parts without rewriting source worksheets or formula caches.
+Six new controls plus existing acceptance/example controls pass (24 total).
+The first full runtime run hit sandbox loopback restrictions (2 failures,
+16 setup errors, 3,777 passes); the loopback-enabled rerun passes all 3,795 tests.
+Ruff/format and mypy pass. Browser/runtime smoke evidence from the earlier
+checkpoint is unchanged and was not rerun for this fixture-only addition.
+
+## 2026-12-04 slice 2 native progress and regression recovery
+
+[Progress evidence](artifacts/e06-slice2-native-progress.json) records three
+completed native cases on Excel 16.115.3: policy invalidation, date invalidation
+and keyboard navigation. Editing the policy name makes the prior result Stale/
+Historical and disables current-result actions. Changing 1904 to 1900 clears
+the old result/actions and rereads a Ready preview; restoring the original
+policy and 1904 interpretation permits a fresh Current run. Opening the full
+report, pressing Shift+Tab twice to the visibly focused diagnostic action, then
+Enter reverified and selected F8/-400 without changing source data.
+
+For the missing/delayed-event case, on-demand monitoring was selected and a
+fresh Current run explicitly displayed that live alerts are off. Native capture
+then timed out repeatedly during Go To, before a source edit was attempted.
+Foreground/dismissal help was requested; no recovery or successful preflight
+case is inferred. Last known pane configuration is on demand; restore live
+monitoring after completing that case. Calculation, concurrent-edit, structural,
+key/missing-series, protected/read-only output and pane-reopen host cases remain
+pending. **Slice 2 and full E-06 remain open.**
+
+Automated verification after disclosed setup recovery: **3,789 runtime tests**
+and **111 bundled browser tests** pass, plus 56 release/XLSX tests, Ruff/format,
+mypy for 67 source files, both Excel smoke modes and the shared browser smoke.
+The bundled Office stand-in's 50,000-row test has exact three weight/three NAV
+failed groups, clean data checks and unchanged inputs. Its 5/606/900 ms
+write/read/check timings are not native Excel measurements. The CDN-page smoke
+uses local runtime files and does not prove external CDN availability.
+
+The initial runtime run had one MCP import failure from an old installed wheel;
+installing the current checkout wheel in the repository environment resolved it.
+The initial 111 browser setup errors shared one missing pinned Chromium binary;
+installing the matching official Playwright 1.55.0 binary resolved them.
+Installed-distribution verification also exposed an obsolete three-sheet smoke
+expectation: spec 0013 requires the `Policy` sheet even for a report without
+policy context. Correcting only that assertion makes isolated CLI/FX/workbook/
+treasury checks pass. No financial runtime or report-writer contract changed.
+Native cases are not checked off by these automated results, and external review
+is still separate.
+
+## 2026-12-04 filtered-row validation completion
+
+**Slice 1 is complete.** On native Mac Excel 16.115.3 / build 16.115.26112915,
+the prior filtered 1904 fixture binds `AcceptanceHoldings` to
+`'Holdings O''Brien'!C7:H9` with explicit user-selected 1904 interpretation.
+The summary and preview retain two physical/parsed rows, six columns, AAA at
+`-400`, BBB at `600`, and both dates as 2026-01-01. Totals row 10 is excluded.
+Excel's status bar says **Filter Mode**; the ticker header shows a filter and
+the visible sheet skips row 8, displaying only BBB at row 9 plus the totals row.
+
+Loading the saved Long-only holdings policy and running reaches **Current**
+with one failure, two passes and no errors/skips. The market-value rule checks
+both rows and reports exactly `row=8, value=-400`, with count 1, cap 20, one
+example and no truncation. The filtered-out negative row is therefore evaluated.
+Native JSON/HTML downloads each reverify that source and policy. Their canonical
+artifacts match except for `input.excel.verified_at`; an actual CLI run over the
+same retained fixture/policy matches both `report` and `policy` exactly, with
+the expected failure exit code 1.
+
+Retained evidence:
+
+- [Completion, observations, hashes and repeat command](artifacts/e06-filtered-rows-completion.json).
+- Synthetic [input workbook](artifacts/e06-filtered-1904-input.xlsx) and
+  [policy](artifacts/e06-filtered-1904-policy.yml).
+- Actual native [JSON](artifacts/e06-filtered-1904-report.json) and
+  [HTML](artifacts/e06-filtered-1904-report.html), plus actual
+  [CLI output](artifacts/e06-filtered-1904-cli.json).
+
+The on-disk fixture remains byte-identical to the prior recorded input. This is
+not a saved live-workbook/source-cell integrity comparison or results-sheet
+export check. Earlier native interruptions remain historical; this run recovered
+an HTML Save dialog after one capture failure. No registration, permission,
+certificate-trust, calculation-setting or production-code change was required.
+The 16 acceptance-tool controls pass. Full E-06, full regression/CI and external
+review remain separate; next complete slice 2's failure/race/keyboard cases.
+
+## 2026-12-04 table fixture recovery and partial native acceptance
+
+[Observed evidence](artifacts/e06-table-fixture-recovery.json) records the new
+branch's first E-06 work on Excel for Mac 16.115.3. The old generator again
+prompted repair of `xl/tables/table1.xml`. Its numeric totals sentinel was
+described as a text label. A consistent custom totals formula (`=-99999`),
+explicit totals visibility and sequential column IDs now open cleanly. The
+16 acceptance-tool controls pass, including both epochs and a check that the
+sentinel's cell and table formulas agree. These controls are not host evidence.
+
+The native 1900 table read resolved `AcceptanceHoldings` to
+`'Holdings O''Brien'!C7:H9`: two physical/parsed rows, six columns, hidden row 9
+included and totals row 10 excluded. Both dates previewed as 2026-01-01. Loading
+the saved Long-only holdings policy and running reached **Current**, with two
+passes and exactly one market-value failure at physical row 8 (`-400`), cap 20,
+one example shown and no truncation. Native Go To then selected D7, confirmed
+by Name Box and Formula Bar, without changing the binding or result.
+
+The filtered 1904 copy also opened cleanly and launched the current pane. Its
+ticker filter selects BBB, hiding the negative AAA row. The subsequent date
+selection/binding/run is **pending** because native capture failed; filtered-row
+inclusion is not inferred from clean opening or a source-summary label.
+
+Disposable workbooks are under `/tmp/finassert-next-slices-fixed/`; exact hashes
+and setup details are in the evidence. They use the explicit existing demo seed's
+task-pane parts with visibility enabled and a reference matching installed
+deployment 1.0.0.1. The initial older reference failed; no registration, trust or
+permission was changed. Current bundled source is served from
+`/tmp/finassert-next-slices-excel/` at HTTPS localhost:3002, with the optional
+reference reader disabled. Native targeting/capture failures and an unsuccessful
+diagnostic Save As are disclosed. No new exports, integrity comparison, full
+E-06, CI or external review is claimed.
+
+Resume filtered 1904 binding/validation, then the remaining native failure/race/
+keyboard cases. Historical table-repair blockers below describe earlier runs;
+this entry corrects clean-opening status only for the newly identified fixtures.
 
 ## 2026-11-20 full regression and native demo validation
 

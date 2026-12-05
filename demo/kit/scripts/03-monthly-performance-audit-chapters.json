@@ -1,0 +1,26 @@
+[
+  {
+    "start": 0,
+    "title": "Audit a reported return against monthly inputs"
+  },
+  {
+    "start": 18.5,
+    "title": "Validate the monthly window before comparing returns"
+  },
+  {
+    "start": 45.5,
+    "title": "Link periodic returns in chronological order"
+  },
+  {
+    "start": 77.5,
+    "title": "The June discrepancy exceeds the declared tolerance"
+  },
+  {
+    "start": 108.0,
+    "title": "The corrected copy passes the same monthly policy"
+  },
+  {
+    "start": 140.5,
+    "title": "Keep proposed assurance work out of current demos"
+  }
+]

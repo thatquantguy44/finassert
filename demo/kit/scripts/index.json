@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "01-holdings-correction",
+    "title": "Find and correct a holdings error",
+    "audience": "Analysts and prospective users",
+    "duration": 149.0,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Validate financial data in Excel"
+      },
+      {
+        "start": 18.0,
+        "title": "Start with the assumption behind the check"
+      },
+      {
+        "start": 45.0,
+        "title": "Bind the exact source before running"
+      },
+      {
+        "start": 65.5,
+        "title": "A current snapshot can still contain a failure"
+      },
+      {
+        "start": 87.0,
+        "title": "Correct the source, then run again"
+      },
+      {
+        "start": 109.5,
+        "title": "Retain the policy with the report"
+      },
+      {
+        "start": 131.5,
+        "title": "Try one file with a discrepancy you can explain"
+      }
+    ]
+  },
+  {
+    "slug": "02-filtered-rows-and-freshness",
+    "title": "Understand source scope and freshness",
+    "audience": "Analysts, reviewers and support teams",
+    "duration": 143.0,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Filtering does not remove rows from validation"
+      },
+      {
+        "start": 21.0,
+        "title": "Filtering does not remove rows from validation"
+      },
+      {
+        "start": 47.0,
+        "title": "Keep physical row identity through the workflow"
+      },
+      {
+        "start": 69.0,
+        "title": "A current snapshot can still contain a failure"
+      },
+      {
+        "start": 89.0,
+        "title": "A source change invalidates the prior live result"
+      },
+      {
+        "start": 117.0,
+        "title": "Compare financial results and effective policy settings"
+      }
+    ]
+  },
+  {
+    "slug": "03-monthly-performance-audit",
+    "title": "Explain a monthly performance discrepancy",
+    "audience": "Portfolio analysts, researchers and reviewers",
+    "duration": 169.0,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Audit a reported return against monthly inputs"
+      },
+      {
+        "start": 18.5,
+        "title": "Validate the monthly window before comparing returns"
+      },
+      {
+        "start": 45.5,
+        "title": "Link periodic returns in chronological order"
+      },
+      {
+        "start": 77.5,
+        "title": "The June discrepancy exceeds the declared tolerance"
+      },
+      {
+        "start": 108.0,
+        "title": "The corrected copy passes the same monthly policy"
+      },
+      {
+        "start": 140.5,
+        "title": "Keep proposed assurance work out of current demos"
+      }
+    ]
+  },
+  {
+    "slug": "04-policies-and-reproducible-evidence",
+    "title": "How policies and evidence work",
+    "audience": "Developers, technical evaluators and reviewers",
+    "duration": 163.5,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "How finassert checks the data"
+      },
+      {
+        "start": 18.5,
+        "title": "One Python engine evaluates the declared rules"
+      },
+      {
+        "start": 40.5,
+        "title": "A policy makes the assumptions reviewable"
+      },
+      {
+        "start": 68.5,
+        "title": "Outcome and severity answer different questions"
+      },
+      {
+        "start": 91.0,
+        "title": "Keep physical row identity through the workflow"
+      },
+      {
+        "start": 114.5,
+        "title": "Compare financial results and effective policy settings"
+      },
+      {
+        "start": 138.5,
+        "title": "Keep proposed assurance work out of current demos"
+      }
+    ]
+  }
+]

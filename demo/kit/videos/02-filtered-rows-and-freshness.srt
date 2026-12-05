@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:08,000
+A spreadsheet filter changes what you see. In this workflow, validation still includes all physical data rows in the selected table.
+
+2
+00:00:08,000 --> 00:00:14,500
+This example comes from retained native Excel evidence using a synthetic table and the nineteen-oh-four date system.
+
+3
+00:00:14,500 --> 00:00:21,000
+The slide reconstructs the report as an editable table, so you can see the exact source rows and values.
+
+4
+00:00:21,000 --> 00:00:27,500
+Row eight contains the negative market value of minus four hundred, even though the ticker filter hides that row.
+
+5
+00:00:27,500 --> 00:00:33,500
+Row nine remains visible and contains six hundred. Both rows belong to the validation source.
+
+6
+00:00:33,500 --> 00:00:40,500
+The totals row contains a deliberately extreme negative value. The table capture excludes that totals row.
+
+7
+00:00:40,500 --> 00:00:47,000
+The resulting report still has exactly one financial failure, pointing to physical Excel row eight.
+
+8
+00:00:47,000 --> 00:00:54,000
+The retained source metadata names the worksheet, the table and the captured address, C seven through H nine.
+
+9
+00:00:54,000 --> 00:01:01,000
+It also records two physical and two parsed data rows, the chosen date system and the captured snapshot identity.
+
+10
+00:01:01,000 --> 00:01:09,000
+A business identifier helps explain a finding. Reliable Excel navigation also needs a verified physical location.
+
+11
+00:01:09,000 --> 00:01:15,500
+Keep financial outcome separate from freshness. Failed means a rule found a violation in the evaluated data.
+
+12
+00:01:15,500 --> 00:01:21,500
+Current means the source matched at the last successful verification. Those statements can both be true.
+
+13
+00:01:21,500 --> 00:01:29,000
+The report's severity setting is also separate. A passed rule with error severity does not count as an evaluation error.
+
+14
+00:01:29,000 --> 00:01:36,500
+When the source or policy changes, the prior live result becomes Stale. Run again to read and evaluate the bound source.
+
+15
+00:01:36,500 --> 00:01:42,500
+Changing date interpretation clears the prior result, so you must confirm the binding and run again.
+
+16
+00:01:42,500 --> 00:01:49,500
+A saved report remains evidence of its old snapshot. It cannot establish that a workbook is still current today.
+
+17
+00:01:49,500 --> 00:01:57,000
+Monitoring and guarded actions help manage freshness, while broader native race and failure acceptance remains unfinished.
+
+18
+00:01:57,000 --> 00:02:02,500
+The included command-line replay reads the same synthetic workbook and applies the saved policy.
+
+19
+00:02:02,500 --> 00:02:08,000
+Its complete financial report and policy match the retained native export exactly.
+
+20
+00:02:08,000 --> 00:02:16,000
+The expected exit code is one because the negative value is intentional. This failing result is the correct demonstration outcome.
+
+21
+00:02:16,000 --> 00:02:23,000
+Use this example to explain why visibility, financial outcome and source freshness each need their own evidence.

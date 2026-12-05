@@ -14,6 +14,9 @@ the portable workbook, visible reference formulas, source mapping, seeded June
 correction walkthrough, and matching Python/CLI replay. Specifications 0005 and
 0007 own the additive artifact contract. Full AC-04 add-in navigation and
 retained AC-05 Excel/CLI parity evidence remain open for P-06.
+The [disposable native setup](plan.md#disposable-p-06-setup) now preserves source
+and formula-cache parts while supplying a matching saved policy and explicit
+pane seed. Six setup controls pass; no native acceptance follows from preparation.
 
 ## Next milestone
 

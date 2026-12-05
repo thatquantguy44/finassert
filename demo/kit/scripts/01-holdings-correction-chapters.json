@@ -1,0 +1,30 @@
+[
+  {
+    "start": 0,
+    "title": "Validate financial data in Excel"
+  },
+  {
+    "start": 18.0,
+    "title": "Start with the assumption behind the check"
+  },
+  {
+    "start": 45.0,
+    "title": "Bind the exact source before running"
+  },
+  {
+    "start": 65.5,
+    "title": "A current snapshot can still contain a failure"
+  },
+  {
+    "start": 87.0,
+    "title": "Correct the source, then run again"
+  },
+  {
+    "start": 109.5,
+    "title": "Retain the policy with the report"
+  },
+  {
+    "start": 131.5,
+    "title": "Try one file with a discrepancy you can explain"
+  }
+]

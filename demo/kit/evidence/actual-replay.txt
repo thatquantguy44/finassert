@@ -1,0 +1,23 @@
+$ python examples/monthly-performance/run_audit.py --expect failed
+finassert FAIL: 0 passed, 1 failed, 0 errors, 0 skipped
+- [error] performance.monthly_performance_audit: Monthly performance audit found 1 issue(s) across 12 month(s).
+Outcome: failed
+Reference comparisons: 24
+First discrepancy: src-2024-06 Reported strategy cumulative expected 0.061520150601 observed 0.071520150601.
+
+$ finassert check --config practice/monthly-performance-policy.yml --input practice/monthly-performance-audit.xlsx --sheet 'Audit input' --header-row 5 --max-row 17 --output evidence/monthly-before.json
+finassert FAIL: 0 passed, 1 failed, 0 errors, 0 skipped
+- [error] performance.monthly_performance_audit: Monthly performance audit found 1 issue(s) across 12 month(s).
+JSON report written to evidence/monthly-before.json
+
+Correction on a detached data copy: src-2024-06 reported strategy cumulative = 0.061520150601.
+The original workbook remains unchanged.
+
+$ finassert check --config practice/monthly-performance-policy.yml --input practice/monthly-performance-corrected.csv --output evidence/monthly-after.json
+finassert PASS: 1 passed, 0 failed, 0 errors, 0 skipped
+JSON report written to evidence/monthly-after.json
+
+$ finassert check --input practice/e06-filtered-1904-input.xlsx --sheet "Holdings O'Brien" --header-row 7 --max-row 9 --config practice/e06-filtered-1904-policy.yml --output evidence/filtered-cli.json
+finassert FAIL: 2 passed, 1 failed, 0 errors, 0 skipped
+- [error] arithmetic.non_negative: Column 'market_value' has 1 value(s) below the allowed minimum and 0 missing/non-finite value(s).
+JSON report written to evidence/filtered-cli.json

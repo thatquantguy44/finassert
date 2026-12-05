@@ -1,0 +1,129 @@
+FINASSERT DEMO KIT
+Analyst and prospective-user demos
+Content reference: December 4, 2026, source commit 2baffd1
+
+START HERE
+Open START-HERE.html in a browser, or play the four MP4 files directly.
+Each clip runs for 2–4 minutes. Captions appear in the picture. SRT and VTT
+files provide editable captions. Narration uses the synthetic Samantha voice.
+The videos are illustrated explainers grounded in retained evidence. They do
+not contain newly captured native Excel footage. Excel capture timed out in
+this session. The monthly performance demonstration uses Python/CLI evidence.
+
+Use the 10-slide user deck to lead an analyst demo. Keep the 12-slide technical
+deck available for questions about policies, source identity or calculations.
+Both PowerPoint decks contain editable text/tables and native speaker notes.
+
+RECOMMENDED ORDER
+1. Find and correct a holdings error
+2. Understand source scope and freshness
+3. Explain a monthly performance discrepancy
+4. How policies and evidence work, for a deeper explanation
+
+THE PURPOSE OF A LIVE DEMO
+Show one explicit assumption, one source discrepancy and one deliberate
+correction. Finish by retaining the policy and the result. Do not claim time
+savings, universal host acceptance or capabilities without supporting evidence.
+All supplied financial examples are synthetic.
+
+NATIVE HOLDINGS RECORDING: 2–3 MINUTES
+Use a disposable copy. For the simplest, unfiltered correction demo, prepare
+Sheet1!C7:H9 using the following six columns. Enter numeric fractions, and
+use actual dates with the workbook's correct date-system setting, or intended
+ISO date text according to the chosen schema.
+
+portfolio  ticker  weight  market_value  nav   date
+Alpha      AAA     0.4     -400          1000  2026-01-01
+Alpha      BBB     0.6      600          1000  2026-01-01
+
+0:00  State why a negative market value violates this long-only example's
+      assumptions. Other instrument types can legitimately be negative.
+0:20  Open Home > Open validation. Wait until the engine says Ready.
+0:35  Choose the workbook's actual 1900/1904 date system. Select C7:H9 and
+      choose Use selected range. Show two physical/parsed rows and six columns.
+0:55  Choose Long-only holdings file, confirm columns and assumptions, and
+      choose Run checks. Show Current, two passes and one failure.
+1:15  Choose Select cell in row 8. Show F8 and -400 in the formula bar.
+1:30  Change F8 to numeric 400. Show Stale and the guarded report actions.
+1:45  Run checks again. Show the reread preview, Current and three passes.
+2:05  Export JSON/HTML and retain the policy. Explain snapshot versus live data.
+2:30  Stop. Leave the disposable workbook in the corrected state.
+
+This template checks weight totals and nonnegative weights/market values.
+It does not include NAV reconciliation. Full Mac acceptance is still open.
+
+FILTERED TABLE RECORDING: 2–3 MINUTES
+Open a disposable copy of practice/e06-filtered-1904-input.xlsx.
+Worksheet: Holdings O'Brien. Table: AcceptanceHoldings. Date system: 1904.
+The retained ticker filter hides row 8 and shows row 9. Totals sit at row 10.
+
+Show the visible BBB row, the filter indication and the table totals.
+Bind the table through the pane's table selection control, using a fresh pane
+session if needed. Confirm the captured source is 'Holdings O''Brien'!C7:H9,
+with two physical/parsed data rows. The totals row must not enter that source.
+Load the practice/e06-filtered-1904-policy.yml policy through the supported
+policy controls. Run and show two passes, one failure and zero evaluation errors.
+Inspect the row-8/-400 observation. Show the report's hidden_rows=include_all.
+Clear the filter only on the disposable copy if needed to make the failed row
+visible to the audience. Explain that visibility did not alter validation scope.
+Use the retained native JSON/HTML if live capture is unavailable, clearly naming
+it as historical native evidence. Do not present a reconstructed table as live UI.
+
+MONTHLY PERFORMANCE RECORDING: 2–4 MINUTES
+Use the worked workbook and policy in practice/. Native P-06 acceptance is
+pending, so record the implemented workbook/Python/CLI explanation as such.
+
+Show the 2024 window, currency, units, fee treatment and benchmark declarations.
+The source rows are deliberately out of chronological order. The reference
+calculates cumulative returns from periodic monthly inputs alone.
+Run the workbook check shown below. Expect one failed composite rule and
+24 comparisons. Inspect src-2024-06, Audit input!E15.
+Observed: 0.071520150601. Expected: 0.061520150601.
+Difference: 0.01 fraction = 1 percentage point.
+Tolerance: 0.0001 fraction = 0.01 percentage point.
+
+For a workbook correction, save a disposable copy, change Audit input!E15 to
+0.061520150601, save, then run the same CLI command on that copy. The kit's
+actual correction replay used a detached TableSource and equivalent CSV.
+The original workbook remains unchanged. The supplied corrected CSV retains
+only the audit input columns; formula-evidence columns are not required by the
+policy and should not be used to interpret the corrected replay.
+Explain that a reconciled return does not establish historical availability of
+backtest inputs. Point-in-time and optimization assurance remain proposed.
+
+REPLAY COMMANDS
+Use an installed version built from source commit 2baffd1, with the CLI, YAML
+and Excel-reader dependencies available. Run from the extracted demo-kit folder.
+New reports below go into a separate replay folder to preserve retained evidence.
+
+mkdir -p replay
+
+finassert check --input practice/monthly-performance-audit.xlsx --sheet "Audit input" --header-row 5 --max-row 17 --config practice/monthly-performance-policy.yml --output replay/monthly-before.json
+
+Expected exit code 1: the seeded June discrepancy is intentional.
+
+finassert check --input practice/monthly-performance-corrected.csv --config practice/monthly-performance-policy.yml --output replay/monthly-after.json
+
+Expected exit code 0: one composite rule passes with 24 reference comparisons.
+
+finassert check --input practice/e06-filtered-1904-input.xlsx --sheet "Holdings O'Brien" --header-row 7 --max-row 9 --config practice/e06-filtered-1904-policy.yml --output replay/filtered.json
+
+Expected exit code 1: row 8 still contains the intentional negative value.
+Compare report and policy objects against the retained native JSON. Input
+locators and capture times differ by interface. Do not expect byte equality.
+
+PRODUCTION NOTES
+Record one clip at a time. Frame only the disposable source and the task pane.
+Keep the pointer still while explaining a value. Pause on each result long
+enough to read it. Capture actual state changes before advancing the narration.
+Use the per-clip scripts as voiceover copy, or replace the synthetic narration
+with a presenter. Keep the 2–4 minute length and the source/correction evidence.
+Preserve the declared date system and source bounds. Save exports after a fresh
+run. Never describe a pending native case as a completed support claim.
+
+SOURCE AND REUSE
+The kit includes synthetic practice inputs and retained results from this repo.
+Evidence/verification.json records source hashes, provenance and replay checks.
+Deck speaker notes point to source-commit links. The editorial cover is an
+AI-generated illustration. Text, diagrams and tables in the decks remain editable.
+Recheck product status before using these dated materials in a later release.

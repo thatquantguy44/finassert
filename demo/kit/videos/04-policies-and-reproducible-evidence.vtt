@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+finassert evaluates financial assumptions as explicit, composable rules.
+
+00:00:05.500 --> 00:00:13.000
+This explanation follows the data from an input interface to a Python result, then shows the evidence a reviewer can replay.
+
+00:00:13.000 --> 00:00:18.500
+The examples are synthetic and use the same product contracts as the accompanying user demo.
+
+00:00:18.500 --> 00:00:26.000
+The interface captures or loads a source and supplies the policy settings. The Python engine evaluates the financial rules.
+
+00:00:26.000 --> 00:00:34.000
+Excel presents a bound live snapshot. The command line reads a saved file. Both can expose the same financial findings.
+
+00:00:34.000 --> 00:00:40.500
+The checker preserves the source. It reports what failed so the analyst can decide how to correct the input.
+
+00:00:40.500 --> 00:00:46.500
+A versioned policy records its rule factories, column mappings and configured parameters.
+
+00:00:46.500 --> 00:00:53.500
+A tolerance has units and a mathematical meaning. Review it alongside the input units and the policy assumptions.
+
+00:00:53.500 --> 00:01:01.500
+Configured parameters show explicit intent. Effective parameters also include normalized values and catalog defaults.
+
+00:01:01.500 --> 00:01:08.500
+The policy digest identifies the configured policy definition. The source snapshot has its own identity.
+
+00:01:08.500 --> 00:01:15.500
+Passed means an evaluated condition satisfied its rule. Failed means the evaluated condition violated it.
+
+00:01:15.500 --> 00:01:22.000
+Error means evaluation did not complete successfully. Skipped means the rule did not run for that input.
+
+00:01:22.000 --> 00:01:31.000
+Severity is separate from outcome. Interpret the blocking status and the outcome rather than treating every error-severity result as an evaluation error.
+
+00:01:31.000 --> 00:01:37.000
+Retain the source identity and row observations so a reviewer can find the data behind a result.
+
+00:01:37.000 --> 00:01:45.500
+Diagnostics keep complete issue counts while limiting the number of examples. A capped example list can therefore be shorter than the total count.
+
+00:01:45.500 --> 00:01:54.500
+Check the diagnostic count, limit and truncation indicator together. In the filtered-row example, one violation fits under the limit of twenty.
+
+00:01:54.500 --> 00:02:03.000
+For the filtered workbook, the kit reruns the saved policy through the command line and asserts equality of the complete report and policy objects.
+
+00:02:03.000 --> 00:02:11.000
+The input locator and capture times still describe their own interfaces, so whole-artifact byte equality is not the comparison.
+
+00:02:11.000 --> 00:02:18.500
+The retained replay transcript, JSON reports and verification record let another person inspect what actually ran.
+
+00:02:18.500 --> 00:02:27.000
+Keep evidence specific to the demonstrated workflow. Automated interface tests do not establish acceptance of every native Excel host.
+
+00:02:27.000 --> 00:02:35.500
+The current performance example supports the workbook and Python or command-line audit. Its complete native workflow still needs acceptance.
+
+00:02:35.500 --> 00:02:43.500
+When extending the product, define the financial convention first, then add independent fixtures and evidence that match the claim.

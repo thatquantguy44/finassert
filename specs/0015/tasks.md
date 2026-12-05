@@ -18,3 +18,10 @@
 - [x] 6. Treasury policy pack and interface parity (0012 U-07).
 
 Check only with acceptance evidence; the owning specs define each later contract.
+
+## Installed-smoke maintenance
+
+- [x] Align the XLSX installed-smoke inventory with the `Policy` sheet required
+  by [0013](../0013/spec.md#data-contracts), including reports without policy
+  context. Isolated distribution verification and 56 release/XLSX tests pass;
+  see the [handoff](handoff.md). Financial/report-writer behavior is unchanged.

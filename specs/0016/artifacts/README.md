@@ -1,6 +1,8 @@
 # 0016 Excel workflow evidence
 
-**Current:** E-01 completed and E-02 verified on 2026-11-13. The initial attempt
+**Current:** E-06 slice 1's native table/hidden/filtered acceptance is complete;
+failure/race/keyboard cases and external review keep full E-06 open. E-01
+completed and E-02 verified on 2026-11-13. The initial attempt
 below is historical; the later native report supersedes its unresolved status.
 See [E-01 completion](#e-01-native-completion) and [E-02](#e-02-source-and-date-evidence).
 E-03's session-configurable freshness/capture evidence is recorded
@@ -8,6 +10,41 @@ E-03's session-configurable freshness/capture evidence is recorded
 E-04/E-05 focused evidence and the E-06 Mac preflight are retained below;
 the full host gate is still open. Current pickup is in the
 [acceptance record](../acceptance.md#ac-07-immediate-pickup).
+
+## Slice 2 native progress and regressions
+
+[e06-slice2-native-progress.json](e06-slice2-native-progress.json) records native
+policy/date invalidation and keyboard activation selecting F8/-400 after a
+fresh preflight. On-demand monitoring is configured for the next case, but
+native capture timed out at Go To before the source edit. Remaining native
+cases, slice 2 and full E-06 stay open; restore live monitoring after that case.
+
+After recorded setup recoveries, all 3,789 runtime and 111 bundled browser tests
+pass. Fifty-six release/XLSX tests, lint/format/types, both Excel smoke modes,
+the 50,000-row Office stand-in, shared browser smoke and isolated installed
+distribution verification pass. The installed smoke now expects the `Policy`
+sheet required by spec 0013. Initial import/browser setup and obsolete smoke
+failures are disclosed separately; no native case is inferred from stand-ins.
+
+## Slice 1 native filtered-row completion
+
+[e06-filtered-rows-completion.json](e06-filtered-rows-completion.json) closes
+the pending filtered-row case from the earlier
+[fixture recovery record](e06-table-fixture-recovery.json). Native Excel 16.115.3
+shows Filter Mode with only BBB visible; binding the 1904 table reads AAA and BBB,
+excludes totals and preserves both 2026-01-01 dates. The saved policy reaches
+Current with two passes and the expected `market_value=-400` failure at physical
+row 8, count 1/cap 20/one example/no truncation.
+
+The retained [synthetic input](e06-filtered-1904-input.xlsx) and
+[policy](e06-filtered-1904-policy.yml) reproduce the same report through the CLI.
+Actual native [JSON](e06-filtered-1904-report.json) and
+[HTML](e06-filtered-1904-report.html) match except for the action verification
+timestamp. Actual [CLI output](e06-filtered-1904-cli.json) has exactly the same
+report and policy. The completion record contains hashes and the replay command;
+the seeded failure correctly returns exit code 1. Source-file byte identity is
+verified; saved live-workbook/source-cell and results-sheet comparisons are not
+claimed for this fixture. Full E-06 remains open.
 
 ## 2026-11-20 demo validation
 

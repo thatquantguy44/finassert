@@ -4,10 +4,9 @@
 
 - **Status:** E-01–E-05 implemented and verified for their slices; full E-06 pending.
   AC-01–06 and AC-08 have slice evidence; full acceptance remains pending.
-- **Branch:** `feature/excel-e06-mac-acceptance` from merged main `67c3c1c`.
-  E-04/E-05 and QuantSmith PR #28 are merged. E-06 tooling/evidence is
-  included in the enclosing delivery checkpoint; the task-pane presentation and
-  additive Home-ribbon manifest commands are uncommitted.
+- **Branch:** `work/excel-treasury-spec0020-next-slices`, from main `3dfd417`.
+  The six-slice branch starts with E-06; later P-06/U-08/U-09 and proposed
+  0020 P-07/P-08 follow the master ordering.
 - **Earlier PRs:** [#22](https://github.com/thatquantguy44/finassert/pull/22) and
   [#24](https://github.com/thatquantguy44/finassert/pull/24) are merged.
 - **Issue:** [#23](https://github.com/thatquantguy44/finassert/issues/23) has no
@@ -50,18 +49,17 @@
   results-sheet cells and CLI match; source and existing-sheet integrity pass.
   See [completion](artifacts/ac07-native-completion.json). Prior partial evidence
   and entries remain historical; full E-06 and external review stay open.
-- **Native stopping point:** `dist/demo/finassert-demo.xlsx` is open with a
-  Current three-pass 1904 result, completed results/policy sheets and actual
-  downloaded JSON/HTML/YAML. Canonical exports/CLI and exact source integrity pass.
-  Native 50,000-row diagnostics also pass again. See the
-  [demo record](artifacts/e06-native-demo-validation.json).
-- **Setup recovery:** HTTPS port 3002 now serves `/tmp/finassert-guide-build` with the
-  existing development certificate. The native AC-07 evidence retains its original
-  bundled-page hash; the current pane includes the 0019 guide download link.
-  On 2026-11-20 the absent build was recreated with verified bundled Pyodide,
-  native ribbon launches were observed, then the guide-enabled build was served.
-  The manifest still exactly matches installed finassert.xml; no registration or
-  certificate-trust change was needed. Native clicking of the guide link is separate.
+- **Native stopping point:** Slice 1 is complete. Slice 2 native policy/date
+  invalidation, keyboard navigation, the on-demand JSON export guard and the
+  formula-error/correction loop pass. Live monitoring is restored.
+  Formula!A1:B3 has two values of 2 and one
+  passing range rule; no workbook save was performed. Capture timed out again
+  at Go To and after the user's foreground recovery and automation reset.
+  Restart recovery is requested. See [follow-up](artifacts/e06-slice2-native-followup.json).
+- **Setup recovery:** Current HTTPS localhost:3002 serves
+  `/tmp/finassert-next-slices-excel` using the existing development certificate
+  and 1.0.0.1 manifest. The optional reference reader is disabled for acceptance.
+  No registration, permissions or certificate trust changed.
 - **Tooling/checks:** `prepare_ac07_fixture.py` preserves the task-pane parts of
   an explicitly supplied Office-generated seed. Thirteen harness checks, Ruff/
   format, mypy (64 modules), strict docs, 116 local/repository links/anchors and
@@ -81,11 +79,91 @@
   lint/format, mypy, both Excel smoke modes, shared browser and installed packages.
   Updated tests to enter/leave the focused Settings view. Seed recovery now accepts
   native numbered web-extension parts by content type (14 harness controls).
-- **Next:** Finish clean table/hidden/filtered and remaining native failure/race/
-  keyboard cases and record review under master ordering. The 1904 small loop
-  and Home-ribbon launches are now verified; full E-06 remains open.
+- **Next:** Restore native capture after restart, complete the on-demand
+  navigation counterpart and remaining calculation/race/structural/key/output/reopen cases;
+  record external review separately. Automated regressions pass, but slice 2 and
+  full host E-06 remain open under master ordering.
 
 ## Entries
+
+### 2026-12-04 — Retain export-preflight and formula acceptance progress
+
+The [native follow-up](artifacts/e06-slice2-native-followup.json) retains screenshots
+and actual observations: on-demand JSON export catches a changed F8 value and
+disables current actions; a fresh reread passes; live monitoring is restored.
+Native `=NA()` produces a failed invalid-row finding, its row-key navigation
+selects B2, and correction to `=1+1` causes Stale before a fresh passing run.
+Formula-only equal-value, manual/pending, on-demand navigation, concurrency,
+structural/key/missing-series, protected-output and reopen cases remain.
+
+Native Go To timed out again. Foreground/dismissal and an automation reset did
+not restore control; restart recovery is requested. The in-memory source was
+not saved. Failed append/focus/chooser attempts are disclosed, not counted as
+acceptance. All 3,795 runtime tests pass with loopback access after sandbox-only
+server-binding failures; 24 focused controls, Ruff/format and mypy pass. The
+earlier browser/smoke evidence was not rerun. Full E-06, new native recordings,
+P-06 and external review remain open. The user requested committing/pushing the
+completed work; existing engineering priorities are reaffirmed.
+
+### 2026-12-04 — Start slice 2 native guards and recover regressions
+
+Native policy-name editing produces Stale/Historical and disables current-result
+exports/navigation. Date interpretation changes clear the prior result/actions
+and reread a Ready preview. Restoring the policy and 1904 date choice permits a
+fresh run. Full-report focus followed by two Shift+Tab presses visibly focuses
+the row-8 action; Enter reverifies and selects F8/-400 without changing data.
+
+[Progress evidence](artifacts/e06-slice2-native-progress.json) retains these cases,
+setup failures/recoveries and the 3,789 runtime/111 browser passes, 56 release/XLSX
+passes, quality/types, both Excel smoke modes, 50,000-row stand-in, shared browser
+smoke and isolated distribution verification. Fixed only the installed smoke's
+obsolete sheet inventory to include spec 0013's required Policy sheet. Financial
+runtime and report-writer contracts are unchanged.
+
+On-demand monitoring is selected and a Current run obtained for missing-event
+preflight. Native capture then repeatedly timed out at Go To before a source
+edit; user foreground/dismissal help is requested. Remaining host cases and
+external review stay pending. No complete slice 2/full E-06 or CI claim. Next
+restore native capture and finish preflight, calculation/race/structural/key/
+protected-output/reopen cases; restore live monitoring after the preflight case.
+
+### 2026-12-04 — Complete slice 1 native filtered-row validation
+
+Native Excel 16.115.3 shows Filter Mode with row 8 (AAA) hidden and row 9 (BBB)
+visible. Explicit 1904 table binding resolves C7:H9, includes both physical/parsed
+rows and 2026-01-01 dates, and excludes totals row 10. The saved three-check
+Long-only holdings policy reaches Current with two passes and one failure:
+market_value=-400 at physical row 8, total 1/cap 20/one example/no truncation.
+
+Retained the [synthetic input/policy, actual JSON/HTML downloads, CLI output and
+hashes](artifacts/e06-filtered-rows-completion.json). Native JSON/HTML differ only
+at verified_at; CLI report and policy match exactly, with expected exit 1. The
+source file retains its prior byte identity; this does not establish a saved
+live-workbook/source-cell or results-sheet comparison. Sixteen acceptance-tool
+controls, strict MkDocs, 169 local/repository links and anchors, and whitespace
+checks pass. No production code, permissions, registration or trust changed.
+Earlier failed attempts remain historical. Full E-06/regression/CI and external
+review are separate. Next complete slice 2 native failure/race/keyboard cases
+and full E-06 regressions. PR #35 remains the delivery branch.
+
+### 2026-12-04 — Repair totals fixtures and start native table acceptance
+
+On `work/excel-treasury-spec0020-next-slices` from main `3dfd417`, replaced the
+numeric totals sentinel's inconsistent text label with a matching custom table
+and cell formula, explicit totals visibility and sequential column IDs. The
+16 harness controls, focused Ruff/format, strict MkDocs, 119 local/repository
+links/anchors and whitespace checks pass. Native Excel 16.115.3
+opens the corrected fixture without repair. The 1900 table run includes hidden
+row 9, excludes totals row 10, previews both dates as 2026-01-01 and reaches
+Current with one expected row-8 failure and two passes. Go To D7 preserves the
+binding/result. See [actual observations and limits](artifacts/e06-table-fixture-recovery.json).
+
+The filtered 1904 copy opens cleanly, but its binding/run remains pending after
+capture failures. The obsolete seed reference version was updated only in the
+disposable copy to match installed 1.0.0.1; no registration/trust changes. Failed
+repair/capture/save attempts are disclosed. No new retained exports, integrity
+comparison, full regressions, CI or external review is claimed. Next complete
+filtered-row validation, then the remaining native failure/race/keyboard cases.
 
 ### 2026-11-20 — Named native panes and clearer failure actions
 

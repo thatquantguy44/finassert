@@ -1,0 +1,57 @@
+{
+  "video_files": [
+    {
+      "audio_peak": 0.829802393913269,
+      "audio_rms": 0.15339132025936428,
+      "audio_samples_decoded": 3270309,
+      "audio_tracks": 1,
+      "duration_seconds": 149,
+      "file": "01-holdings-correction.mp4",
+      "height": 720,
+      "video_tracks": 1,
+      "width": 1280
+    },
+    {
+      "audio_peak": 0.7988724708557129,
+      "audio_rms": 0.15564701676498374,
+      "audio_samples_decoded": 3136098,
+      "audio_tracks": 1,
+      "duration_seconds": 143,
+      "file": "02-filtered-rows-and-freshness.mp4",
+      "height": 720,
+      "video_tracks": 1,
+      "width": 1280
+    },
+    {
+      "audio_peak": 0.8241084814071655,
+      "audio_rms": 0.15574273346480788,
+      "audio_samples_decoded": 3707083,
+      "audio_tracks": 1,
+      "duration_seconds": 169,
+      "file": "03-monthly-performance-audit.mp4",
+      "height": 720,
+      "video_tracks": 1,
+      "width": 1280
+    },
+    {
+      "audio_peak": 0.8752173185348511,
+      "audio_rms": 0.15557149895283726,
+      "audio_samples_decoded": 3589814,
+      "audio_tracks": 1,
+      "duration_seconds": 163.5,
+      "file": "04-policies-and-reproducible-evidence.mp4",
+      "height": 720,
+      "video_tracks": 1,
+      "width": 1280
+    }
+  ],
+  "rendered_slides_visually_reviewed": 22,
+  "saved_deck_notes_inspected": 22,
+  "local_index_asset_links_checked": 17,
+  "browser_preview": "Unavailable: no browser provider attached to this session",
+  "format": "Four narrated illustrated MP4 explainers with captions; no newly captured native Excel footage",
+  "voice": "Samantha, synthetic Mac speech voice",
+  "audience": "Analysts and prospective users",
+  "length_requirement": "Each clip is 2\u20134 minutes",
+  "source_checks": "See verification.json for actual Python/CLI results and unmodified source hashes"
+}

@@ -1,0 +1,78 @@
+Explain a monthly performance discrepancy
+=========================================
+
+Audience: Portfolio analysts, researchers and reviewers
+Format: narrated illustrated explainer. Synthetic data. Samantha synthetic voice.
+Visuals reconstruct verified behavior. This is not new native Excel footage.
+Performance correction evidence uses Python and CLI; native P-06 acceptance remains pending.
+
+00:00:00,000  Audit a reported return against monthly inputs
+Show: 01-user-demo, slide 8
+
+A reported return can look plausible while disagreeing with its monthly inputs.
+
+This synthetic example audits twelve months for one strategy and one benchmark, using the implemented Python and command-line workflow.
+
+Native Excel acceptance for this particular monthly-performance example remains pending.
+
+00:00:18,500  Validate the monthly window before comparing returns
+Show: 02-how-it-works, slide 8
+
+The policy declares the calendar window, the strategy, the benchmark, the shared currency and the return units.
+
+It also states valuation conventions and fee treatment. These assumptions tell a reviewer what the comparison means.
+
+Before calculating, the checker looks for missing, duplicate, unexpected or invalid monthly periods and blank returns.
+
+A blocked window does not produce a partial full-window summary that could look complete.
+
+00:00:45,500  Link periodic returns in chronological order
+Show: 02-how-it-works, slide 7
+
+The reference calculation orders valid periods chronologically, even though the example's source rows arrive out of order.
+
+It compounds supplied periodic returns by multiplying one plus each monthly return, then subtracting one.
+
+The synthetic strategy earns one percent per month. After six months, one point zero one to the sixth power gives the expected June cumulative return.
+
+The reference uses periodic inputs independently. An incorrect reported June value never becomes the starting value for July.
+
+00:01:17,500  The June discrepancy exceeds the declared tolerance
+Show: 02-how-it-works, slide 9
+
+The reported June strategy cumulative return is about seven point one five percent. The slide preserves its exact fraction value.
+
+The independently expected return is about six point one five percent, calculated from the supplied monthly inputs.
+
+Their difference is zero point zero one in fraction units, equal to one percentage point.
+
+That exceeds the declared absolute tolerance of zero point zero zero zero one. The finding identifies source row June and workbook cell E fifteen.
+
+00:01:48,000  The corrected copy passes the same monthly policy
+Show: 02-how-it-works, slide 10
+
+The first actual command-line run finds one issue across twenty-four comparisons, covering both reported cumulative series for twelve months.
+
+For the retained correction replay, we change June's reported value on a detached copy of the data.
+
+The same policy then passes all twenty-four comparisons. A corrected CSV is included so you can repeat that command-line result.
+
+The original source workbook remains unchanged. For a workbook demonstration, make the correction in a disposable copy of Audit input, cell E fifteen.
+
+00:02:20,500  Keep proposed assurance work out of current demos
+Show: 02-how-it-works, slide 12
+
+This example checks the reporting math of supplied periodic returns. It does not reconstruct returns from cash flows or NAV movements.
+
+A reconciled return also cannot establish whether a backtest used information available at the time of each decision.
+
+Historical input timing and portfolio optimization assurance remain proposed follow-on work.
+
+Use the practice workbook, policy and retained reports to explain exactly what this current audit proves.
+
+Recording cues
+---------------
+Hold the source and finding on screen long enough to read the value.
+Show every state transition only after the app visibly reaches it.
+Use retained exports if native capture fails and identify them as historical evidence.
+Never describe an illustration or terminal reconstruction as live native footage.

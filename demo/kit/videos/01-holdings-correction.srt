@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:07,000
+This walkthrough shows how finassert turns an explicit financial assumption into a finding you can inspect and reproduce.
+
+2
+00:00:07,000 --> 00:00:11,500
+We use a synthetic two-position portfolio, with one deliberate error.
+
+3
+00:00:11,500 --> 00:00:18,000
+The visuals explain a previously verified native Excel workflow. They are not a new screen recording.
+
+4
+00:00:18,000 --> 00:00:25,500
+The policy describes a single long-only portfolio. Its position weights are fractions, and cash belongs in the weight total.
+
+5
+00:00:25,500 --> 00:00:29,500
+The weights are forty and sixty percent, so they add to one.
+
+6
+00:00:29,500 --> 00:00:38,000
+The first position has a market value of minus four hundred. Under this policy, that value violates the nonnegative market-value check.
+
+7
+00:00:38,000 --> 00:00:45,000
+This assumption needs review for each use case. Other instruments can legitimately have negative market values.
+
+8
+00:00:45,000 --> 00:00:52,000
+In Excel, select the complete source rectangle, including the header in row seven, and choose Use selected range.
+
+9
+00:00:52,000 --> 00:00:58,500
+Confirm the worksheet, the exact address, two physical data rows and six columns before running.
+
+10
+00:00:58,500 --> 00:01:05,500
+Choose the workbook's actual date system. The prepared filtered-row workbook uses the nineteen-oh-four system.
+
+11
+00:01:05,500 --> 00:01:11,500
+Run the long-only holdings policy. The initial result has two passed checks and one failure.
+
+12
+00:01:11,500 --> 00:01:19,500
+Current describes the source snapshot at its last successful verification. A Current result can still contain a financial failure.
+
+13
+00:01:19,500 --> 00:01:27,000
+The failing observation points to Excel row eight. In the verified native workflow, Select cell in row eight selects cell F eight.
+
+14
+00:01:27,000 --> 00:01:31,500
+The analyst changes the source value from minus four hundred to four hundred.
+
+15
+00:01:31,500 --> 00:01:38,000
+That edit makes the prior live result Stale. The analyst must rerun before relying on current report actions.
+
+16
+00:01:38,000 --> 00:01:44,000
+Run checks again. finassert rereads the bound source and shows three passed checks for the corrected sample.
+
+17
+00:01:44,000 --> 00:01:49,500
+The checker preserves the input. The analyst makes the correction deliberately in the source.
+
+18
+00:01:49,500 --> 00:01:58,000
+Retain the report together with the policy. The report explains the observation, while the policy states what the checker evaluated.
+
+19
+00:01:58,000 --> 00:02:04,500
+Use HTML or workbook result sheets for review, and JSON for structured replay and comparison.
+
+20
+00:02:04,500 --> 00:02:11,500
+A saved export describes an earlier snapshot. Reopen the workbook and run again when you need a current result.
+
+21
+00:02:11,500 --> 00:02:16,500
+Start your own demonstration with one file and one discrepancy you can explain.
+
+22
+00:02:16,500 --> 00:02:23,000
+Confirm the assumptions first, show the source correction, then retain the policy and report together.
+
+23
+00:02:23,000 --> 00:02:29,000
+A pass means the configured checks did not block. It covers the rules and assumptions you selected.
